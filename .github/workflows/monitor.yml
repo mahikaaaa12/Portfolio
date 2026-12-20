@@ -1,0 +1,70 @@
+name: Service Health & Uptime Monitor
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    name: Check Backend, Contact API & Frontend Availability
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Backend /api/health endpoint
+        env:
+          API_URL: ${{ vars.VITE_API_URL || 'https://portfolio-api-aquz.onrender.com' }}
+        run: |
+          node -e "
+          (async () => {
+            const base = process.env.API_URL.replace(/\/+$/, '');
+            const start = Date.now();
+            const res = await fetch(base + '/api/health');
+            const ms = Date.now() - start;
+            const body = await res.json().catch(() => ({}));
+            console.log('Health status:', res.status, 'latency:', ms + 'ms', body);
+            if (!res.ok || body.status !== 'ok') {
+              throw new Error('Backend health check failed');
+            }
+          })();
+          "
+
+      - name: Verify Contact API validation (non-intrusive probe)
+        env:
+          API_URL: ${{ vars.VITE_API_URL || 'https://portfolio-api-aquz.onrender.com' }}
+        run: |
+          node -e "
+          (async () => {
+            const base = process.env.API_URL.replace(/\/+$/, '');
+            const start = Date.now();
+            const res = await fetch(base + '/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: 'Monitor', email: 'invalid', message: '', website: '' })
+            });
+            const ms = Date.now() - start;
+            const body = await res.json().catch(() => ({}));
+            console.log('Contact API probe:', res.status, 'latency:', ms + 'ms', body);
+            if (res.status !== 400 || body.success !== false) {
+              throw new Error('Unexpected Contact API probe response');
+            }
+          })();
+          "
+
+      - name: Check Frontend URL availability (when SITE_URL is configured)
+        if: vars.VITE_SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: |
+          node -e "
+          (async () => {
+            const url = process.env.SITE_URL.replace(/\/+$/, '');
+            const start = Date.now();
+            const res = await fetch(url);
+            const ms = Date.now() - start;
+            console.log('Frontend status:', res.status, 'latency:', ms + 'ms');
+            if (!res.ok) {
+              throw new Error('Frontend uptime check failed with status ' + res.status);
+            }
+          })();
+          "

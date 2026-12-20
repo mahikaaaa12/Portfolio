@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mahika Mangaonkar — AI/ML &amp; Full Stack Developer. B.Tech CSE (AI&amp;ML) student at Parul University with CGPA 9.09. Building AI-powered and data-driven web applications using Python, Django, JavaScript, and machine learning.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Mahika Mangaonkar — AI/ML Developer & Full Stack Engineer</title>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="assets/images/logo.png" alt="Mahika Mangaonkar Logo" height="100px">
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#achievements" class="nav-link">Achievements</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="assets/documents/Mahika_Mangaonkar_Resume.pdf" class="btn-resume" download><i class="fa-solid fa-download"></i> Resume</a>
+      <button class="btn-contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- HERO SECTION — existing illustration preserved exactly -->
+  <section class="page1" id="home">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge-row">
+          <span class="hero-badge"><i class="fa-solid fa-circle-dot badge-dot"></i> Open to Internships &amp; Opportunities</span>
+        </div>
+        <p class="hero-eyebrow">AI/ML Student &nbsp;•&nbsp; Full Stack Developer</p>
+        <h1 class="hero-greeting">Hello, I'm</h1>
+        <h2 class="hero-name">Mahika<br><span class="gradient-text">Mangaonkar</span></h2>
+        <p class="hero-desc">B.Tech CSE (AI &amp; ML) student at Parul University building AI-powered and data-driven web applications using Python, Django, JavaScript, React, FastAPI, and machine learning.</p>
+
+        <!-- Micro-stats strip -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num gradient-text">9.09</span>
+            <span class="hero-stat-label">CGPA</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num gradient-text">2</span>
+            <span class="hero-stat-label">2026 Projects</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num gradient-text">3</span>
+            <span class="hero-stat-label">Hackathons</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num gradient-text">AI/ML</span>
+            <span class="hero-stat-label">Focus</span>
+          </div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary"><i class="fa-solid fa-rocket"></i> View Projects</a>
+          <a href="assets/documents/Mahika_Mangaonkar_Resume.pdf" class="btn-secondary" download><i class="fa-solid fa-download"></i> Download Resume</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/mahikaaaa12" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/mahika-mangaonkar-323036334/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://leetcode.com/u/Mahika20/" class="social-icon" aria-label="LeetCode" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i></a>
+          <a href="https://www.instagram.com/_._blue.side_._/" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- HERO IMAGE — PRESERVED EXACTLY AS-IS -->
+      <div class="hero-right">
+        <div class="hero-img-wrap">
+          <img src="assets/images/illustration-removebg-preview.png" alt="Mahika Mangaonkar">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <i class="fa-solid fa-chevron-down hero-scroll-arrow"></i>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="page2" id="about">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <h2>ABOUT ME</h2>
+        <p>I'm <strong style="color:var(--text-primary)">Mahika Mangaonkar</strong>, a second-year Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Parul University, Vadodara — currently holding a CGPA of <strong style="color:var(--purple-light)">9.09</strong>.</p>
+        <p>I build AI-powered and full-stack web applications focused on real-world impact. My two most recent projects — <strong style="color:var(--purple-light)">TrustGraph</strong>, an AI-powered digital trust and security platform, and the <strong style="color:var(--purple-light)">AI-Based ER Patient Flow Prediction</strong> system — reflect my interest in applying machine learning and modern full-stack tools to meaningful problems.</p>
+        <p>I'm actively seeking <strong style="color:var(--text-primary)">Software Engineer opportunities</strong> where I can apply my skills in AI/ML and full-stack development, contribute to impactful products, and grow as an engineer.</p>
+        <div class="about-quick-facts">
+          <div class="quick-fact"><i class="fa-solid fa-location-dot"></i> Vadodara, Gujarat, India</div>
+          <div class="quick-fact"><i class="fa-solid fa-graduation-cap"></i> B.Tech CSE (AI&amp;ML) — 2024–2028</div>
+          <div class="quick-fact"><i class="fa-solid fa-star"></i> CGPA: 9.09 / 10</div>
+          <div class="quick-fact"><i class="fa-solid fa-briefcase"></i> Seeking SE Opportunities</div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="glass-card fade-up">
+          <div class="glass-card-icon">
+            <img src="assets/images/skills.png" alt="Skills Icon">
+          </div>
+          <div class="glass-card-body">
+            <h4>Core Competencies</h4>
+            <p><span class="tag-label">Languages:</span> Python, Java, C++, JavaScript, SQL</p>
+            <p><span class="tag-label">Frontend:</span> HTML, CSS, React.js, Tailwind CSS</p>
+            <p><span class="tag-label">Backend:</span> Django, Flask, FastAPI</p>
+            <p><span class="tag-label">AI &amp; Data:</span> Scikit-learn, Pandas, NumPy, LangChain, RAG, LSTM</p>
+            <p><span class="tag-label">Databases:</span> MySQL, SQLite, MongoDB</p>
+            <p><span class="tag-label">Tools:</span> Git, GitHub, VS Code, Postman, Jupyter Notebook</p>
+          </div>
+        </div>
+        <div class="glass-card fade-up">
+          <div class="glass-card-icon">
+            <img src="assets/images/projects.png" alt="Projects Icon">
+          </div>
+          <div class="glass-card-body">
+            <h4>What I Build</h4>
+            <p>🤖 AI/ML applications with real-world impact</p>
+            <p>🌐 Full-stack web platforms with clean UI/UX</p>
+            <p>📊 Data-driven tools for analysis &amp; decision-making</p>
+            <a href="#projects" class="inline-link">Explore my projects →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION — Categorized Badges (no percentages) -->
+  <section class="page3" id="skills">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title fade-up">TECHNICAL SKILLS</h2>
+
+    <div class="skills-badge-grid">
+
+      <!-- 1. Programming Languages -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Languages</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--primary"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="skill-badge skill-badge--primary"><i class="fa-brands fa-java"></i> Java</span>
+          <span class="skill-badge skill-badge--primary">C++</span>
+          <span class="skill-badge skill-badge--primary"><i class="fa-brands fa-js"></i> JavaScript</span>
+          <span class="skill-badge skill-badge--primary"><i class="fa-solid fa-database"></i> SQL</span>
+        </div>
+      </div>
+
+      <!-- 2. Frontend -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>Frontend</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--web"><i class="fa-brands fa-html5"></i> HTML</span>
+          <span class="skill-badge skill-badge--web"><i class="fa-brands fa-css3-alt"></i> CSS</span>
+          <span class="skill-badge skill-badge--web"><i class="fa-brands fa-react"></i> React.js</span>
+          <span class="skill-badge skill-badge--web">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <!-- 3. Backend -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-server"></i></div>
+          <h3>Backend</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--backend">Django</span>
+          <span class="skill-badge skill-badge--backend">Flask</span>
+          <span class="skill-badge skill-badge--backend">FastAPI</span>
+        </div>
+      </div>
+
+      <!-- 4. AI / Machine Learning -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>AI / Machine Learning</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--ai">Scikit-learn</span>
+          <span class="skill-badge skill-badge--ai">Pandas</span>
+          <span class="skill-badge skill-badge--ai">NumPy</span>
+          <span class="skill-badge skill-badge--ai">LangChain</span>
+          <span class="skill-badge skill-badge--ai">RAG</span>
+          <span class="skill-badge skill-badge--ai">LSTM</span>
+          <span class="skill-badge skill-badge--ai">Computer Vision</span>
+          <span class="skill-badge skill-badge--ai">Machine Learning</span>
+        </div>
+      </div>
+
+      <!-- 5. Databases -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>Databases</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--db">MySQL</span>
+          <span class="skill-badge skill-badge--db">SQLite</span>
+          <span class="skill-badge skill-badge--db">MongoDB</span>
+        </div>
+      </div>
+
+      <!-- 6. Developer Tools -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>Developer Tools</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--tool"><i class="fa-brands fa-git-alt"></i> Git</span>
+          <span class="skill-badge skill-badge--tool"><i class="fa-brands fa-github"></i> GitHub</span>
+          <span class="skill-badge skill-badge--tool">VS Code</span>
+          <span class="skill-badge skill-badge--tool">Postman</span>
+          <span class="skill-badge skill-badge--tool">Jupyter Notebook</span>
+        </div>
+      </div>
+
+      <!-- 7. APIs & Automation -->
+      <div class="skill-category-card fade-up">
+        <div class="skill-category-header">
+          <div class="skill-category-icon"><i class="fa-solid fa-plug"></i></div>
+          <h3>APIs &amp; Automation</h3>
+        </div>
+        <div class="badge-cluster">
+          <span class="skill-badge skill-badge--api">REST APIs</span>
+          <span class="skill-badge skill-badge--api">n8n</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS SECTION -->
+  <section class="page4" id="projects">
+    <div class="section-label">Work</div>
+    <div class="section-heading fade-up">
+      <h2 class="section-title">PROJECTS</h2>
+      <a href="projects.html" class="view-all-link" target="_blank" rel="noopener">View all Projects →</a>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- 1. TrustGraph (Flagship 2026) -->
+      <div class="project-card project-card--featured fade-up">
+        <div class="project-img project-img-trustgraph">
+          <div class="project-featured-label">✦ 2026 Flagship</div>
+          <div class="project-overlay">
+            <a href="https://github.com/mahikaaaa12/TrustGraph" class="btn-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="https://trustgraph-client.onrender.com" class="btn-icon" aria-label="Live Demo" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-category">AI / Security · Full Stack</p>
+          <h3>TrustGraph</h3>
+          <p class="project-desc">An AI-powered digital trust and security platform designed to analyze documents, images, websites, text authenticity, and transaction risks.</p>
+          <div class="project-impact">
+            <i class="fa-solid fa-bolt-lightning impact-icon"></i>
+            <span>Document analysis, image forensics, phishing inspection &amp; risk simulation</span>
+          </div>
+          <div class="project-tags">
+            <span>MERN</span><span>Python</span><span>Machine Learning</span><span>Computer Vision</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahikaaaa12/TrustGraph" class="btn-project-gh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://trustgraph-client.onrender.com" class="btn-project-demo" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. AI-Based ER Patient Flow Prediction (Flagship 2026) -->
+      <div class="project-card project-card--featured fade-up">
+        <div class="project-img project-img-erflow">
+          <div class="project-featured-label">✦ 2026 Flagship</div>
+          <div class="project-overlay">
+            <a href="https://github.com/mahikaaaa12/ER-Patient-Flow-Prediction" class="btn-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="https://erflow-frontend.onrender.com" class="btn-icon" aria-label="Live Demo" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-category">AI / Machine Learning · Healthcare</p>
+          <h3>AI-Based ER Patient Flow Prediction</h3>
+          <p class="project-desc">An AI-based web application for predicting and analyzing Emergency Room patient flow to support patient management and resource planning.</p>
+          <div class="project-impact">
+            <i class="fa-solid fa-bolt-lightning impact-icon"></i>
+            <span>ER patient-flow prediction, forecasting &amp; data-driven resource planning</span>
+          </div>
+          <div class="project-tags">
+            <span>React</span><span>FastAPI</span><span>Python</span><span>Machine Learning</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahikaaaa12/ER-Patient-Flow-Prediction" class="btn-project-gh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://erflow-frontend.onrender.com" class="btn-project-demo" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. AgroVision AI -->
+      <div class="project-card fade-up">
+        <div class="project-img project-img-agro">
+          <div class="project-featured-label">✦ Featured</div>
+          <div class="project-overlay">
+            <a href="https://github.com/mahikaaaa12" class="btn-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="btn-icon" aria-label="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-category">AI / AgriTech</p>
+          <h3>AgroVision AI</h3>
+          <p class="project-desc">Computer vision system for real-time crop disease detection from leaf images, empowering farmers with instant AI-driven agricultural diagnostics and treatment recommendations.</p>
+          <div class="project-impact">
+            <i class="fa-solid fa-bolt-lightning impact-icon"></i>
+            <span>Identifies 20+ crop diseases from leaf images with high accuracy</span>
+          </div>
+          <div class="project-tags">
+            <span>Python</span><span>Computer Vision</span><span>Scikit-learn</span><span>NumPy</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahikaaaa12" class="btn-project-gh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="#" class="btn-project-demo"><i class="fa-solid fa-play"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Vogue Vista -->
+      <div class="project-card fade-up">
+        <div class="project-img project-img1">
+          <div class="project-featured-label">✦ Featured</div>
+          <div class="project-overlay">
+            <a href="https://github.com/mahikaaaa12/Vogue-Vista" class="btn-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="btn-icon" aria-label="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-category">AI / Fashion Tech</p>
+          <h3>Vogue Vista</h3>
+          <p class="project-desc">Body-shape and color palette analysis platform with AI-driven personalized outfit recommendations tailored to each user's unique profile.</p>
+          <div class="project-impact">
+            <i class="fa-solid fa-bolt-lightning impact-icon"></i>
+            <span>Personalized styling engine for 6 body types &amp; 4 color seasons</span>
+          </div>
+          <div class="project-tags">
+            <span>Python</span><span>Machine Learning</span><span>HTML/CSS</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahikaaaa12/Vogue-Vista" class="btn-project-gh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://vogue-vista-frontend.onrender.com" class="btn-project-demo"><i class="fa-solid fa-play"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. OrbitTrip -->
+      <div class="project-card fade-up">
+        <div class="project-img project-img3">
+          <div class="project-overlay">
+            <a href="https://github.com/mahikaaaa12/Orbitrip" class="btn-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="btn-icon" aria-label="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-category">Travel Tech</p>
+          <h3>OrbitTrip</h3>
+          <p class="project-desc">All-in-one travel management platform featuring itinerary creation, budget tracking, destination discovery, and seamless trip organization with smooth animations.</p>
+          <div class="project-impact">
+            <i class="fa-solid fa-bolt-lightning impact-icon"></i>
+            <span>Full trip lifecycle management with immersive UI animations</span>
+          </div>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Animations</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahikaaaa12/Orbitrip" class="btn-project-gh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="#" class="btn-project-demo"><i class="fa-solid fa-play"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS SECTION -->
+  <section class="achievements" id="achievements">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title fade-up">ACHIEVEMENTS</h2>
+
+    <!-- Stat counters -->
+    <div class="achieve-grid fade-up">
+      <div class="achieve-card">
+        <i class="fa-solid fa-code achieve-icon"></i>
+        <div class="achieve-num" data-target="400">0</div>
+        <p>LeetCode Problems Solved</p>
+      </div>
+      <div class="achieve-card">
+        <i class="fa-brands fa-github achieve-icon"></i>
+        <div class="achieve-num" data-target="20">0</div>
+        <p>GitHub Repositories</p>
+      </div>
+      <div class="achieve-card">
+        <i class="fa-solid fa-award achieve-icon"></i>
+        <div class="achieve-num" data-target="5">0</div>
+        <p>Certifications Earned</p>
+      </div>
+      <div class="achieve-card">
+        <i class="fa-solid fa-diagram-project achieve-icon"></i>
+        <div class="achieve-num" data-target="12">0</div>
+        <p>Projects Built</p>
+      </div>
+    </div>
+
+    <!-- Hackathon & Honor Cards -->
+    <div class="honor-grid">
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--gold">
+          <i class="fa-solid fa-flag"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--hackathon">Hackathon · Government of India</span>
+          <h4>Viksit Bharat Hackathon</h4>
+          <p>Cleared the final round of the Viksit Bharat Hackathon — a national-level innovation challenge organized by the Government of India.</p>
+          <span class="honor-badge">Final Round Qualifier</span>
+        </div>
+      </div>
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--gold">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--hackathon">Hackathon · 2026</span>
+          <h4>GuideWire DevTrails Hackathon</h4>
+          <p>Qualified both Phase 1 &amp; Phase 2 — demonstrating strong problem-solving and software architecture skills under competitive conditions.</p>
+          <span class="honor-badge">Phase 1 &amp; 2 Qualified</span>
+        </div>
+      </div>
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--silver">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--hackathon">Hackathon · 2025</span>
+          <h4>Smart India Hackathon</h4>
+          <p>Successfully cleared Round 1 of SIH — collaborated on solving national-level real-world problem statements with a cross-functional team.</p>
+          <span class="honor-badge">Round 1 Qualifier</span>
+        </div>
+      </div>
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--purple">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--hackathon">Hackathon · 2025</span>
+          <h4>Adobe India Hackathon</h4>
+          <p>Participated in Adobe's flagship innovation challenge — gained rapid prototyping, creative problem-solving, and cross-disciplinary teamwork experience.</p>
+          <span class="honor-badge">Participant</span>
+        </div>
+      </div>
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--green">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--academic">Academic · 2024–Present</span>
+          <h4>Academic Excellence</h4>
+          <p>Maintaining a CGPA of 9.09/10 in B.Tech CSE (AI&amp;ML) at Parul University — consistently among the top performers in the department.</p>
+          <span class="honor-badge honor-badge--academic">CGPA: 9.09 / 10</span>
+        </div>
+      </div>
+
+      <div class="honor-card fade-up">
+        <div class="honor-icon honor-icon--orange">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <div class="honor-body">
+          <span class="honor-tag honor-tag--cp">Competitive Programming · 2024–Present</span>
+          <h4>LeetCode Milestone</h4>
+          <p>Solved 323+ LeetCode problems spanning arrays, graphs, DP, and system design — ranking in the top percentile of active coders.</p>
+          <span class="honor-badge">323+ Problems Solved</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section class="certifications" id="certifications">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title fade-up">CERTIFICATIONS</h2>
+    <div class="cert-grid">
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--aws">
+          <i class="fa-brands fa-aws"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Amazon Web Services</span>
+          <h4>AWS Academy Data Engineering</h4>
+          <p>Cloud-based data engineering pipelines, ETL workflows, and AWS data services.</p>
+          <span class="cert-year">2026</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="AWS Academy Data Engineering">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--nptel">
+          <i class="fa-solid fa-network-wired"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">NPTEL — IIT</span>
+          <h4>Computer Networks &amp; Internet Protocol</h4>
+          <p>Network architecture, TCP/IP, routing protocols, and internet fundamentals.</p>
+          <span class="cert-year">2026</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="Computer Networks &amp; Internet Protocol">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--pearson">
+          <i class="fa-brands fa-html5"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Pearson</span>
+          <h4>HTML &amp; CSS Certification</h4>
+          <p>Front-end markup, responsive design patterns, and CSS architecture.</p>
+          <span class="cert-year">2025</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="HTML &amp; CSS Certification">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--pearson">
+          <i class="fa-brands fa-js"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Pearson</span>
+          <h4>JavaScript Certification</h4>
+          <p>Core JS fundamentals, DOM manipulation, async programming, and ES6+.</p>
+          <span class="cert-year">2025</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="JavaScript Certification">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--ibm">
+          <i class="fa-brands fa-python"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">IBM</span>
+          <h4>Python Certification</h4>
+          <p>Python programming, data analysis, and application development with IBM.</p>
+          <span class="cert-year">July 2025</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="Python Certification">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-logo cert-logo--nvidia">
+          <i class="fa-solid fa-microchip"></i>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">NVIDIA</span>
+          <h4>Building RAG Agents with LLM</h4>
+          <p>Retrieval-Augmented Generation architectures and LLM agent development.</p>
+          <span class="cert-year">August 2026</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cert-link" data-cert-title="Building RAG Agents with LLM">View Certificate ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CODING PROFILES -->
+  <section class="profiles" id="profiles">
+    <div class="section-label">Profiles</div>
+    <h2 class="section-title fade-up">CODING PROFILES</h2>
+    <div class="profiles-grid">
+      <a href="https://github.com/mahikaaaa12" class="profile-card fade-up" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github profile-icon"></i>
+        <h4>GitHub</h4>
+        <p>20+ repositories</p>
+        <span class="profile-cta">View Profile →</span>
+      </a>
+      <a href="https://leetcode.com/u/Mahika20/" class="profile-card fade-up" target="_blank" rel="noopener">
+        <div class="profile-icon-lc">LC</div>
+        <h4>LeetCode</h4>
+        <p>400+ problems solved</p>
+        <span class="profile-cta">View Profile →</span>
+      </a>
+      <a href="https://www.hackerrank.com/" class="profile-card fade-up" target="_blank" rel="noopener">
+        <i class="fa-brands fa-hackerrank profile-icon" style="color:#00EA64"></i>
+        <h4>HackerRank</h4>
+        <p>5★ in Python</p>
+        <span class="profile-cta">View Profile →</span>
+      </a>
+      <a href="https://www.codechef.com/" class="profile-card fade-up" target="_blank" rel="noopener">
+        <i class="fa-solid fa-utensils profile-icon" style="color:#f59e0b"></i>
+        <h4>CodeChef</h4>
+        <p>Competitive Rating</p>
+        <span class="profile-cta">View Profile →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title fade-up">CONTACT</h2>
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <h3>Let's build something great together</h3>
+        <p>I'm actively looking for <strong style="color:var(--purple-light)">SDE internships, AI/ML research roles, and hackathon collaborations</strong>. If you have an exciting opportunity or project, I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/mahika-mangaonkar-323036334/" class="contact-link" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin"></i> linkedin.com/in/mahika-mangaonkar
+          </a>
+          <a href="https://github.com/mahikaaaa12" class="contact-link" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> github.com/mahikaaaa12
+          </a>
+          <a href="mailto:mahimangaonkar7@gmail.com" class="contact-link">
+            <i class="fa-solid fa-envelope"></i> mahimangaonkar7@gmail.com
+          </a>
+        </div>
+        <a href="assets/documents/Mahika_Mangaonkar_Resume.pdf" class="btn-primary btn-resume-cta" download>
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+      </div>
+      <form class="contact-form fade-up" onsubmit="handleFormSubmit(event)">
+        <!-- Honeypot field (anti-spam) -->
+        <input type="text" name="website" id="website" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your opportunity or project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+        <p class="form-note" id="formNote" style="display:none; margin-top:12px; color:var(--purple-light); font-size:14px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p>Designed &amp; built by <span class="gradient-text">Mahika Mangaonkar</span> &nbsp;•&nbsp; 2026</p>
+      <div class="footer-socials">
+        <a href="https://github.com/mahikaaaa12" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/mahika-mangaonkar-323036334/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://leetcode.com/u/Mahika20/" aria-label="LeetCode" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

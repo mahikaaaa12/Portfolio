@@ -1,0 +1,138 @@
+export const achievementStats = [
+  {
+    id: 'leetcode',
+    target: 400,
+    suffix: '+',
+    label: 'LeetCode Problems Solved',
+    icon: 'code',
+  },
+  {
+    id: 'github',
+    target: 20,
+    suffix: '+',
+    label: 'GitHub Repositories',
+    icon: 'github',
+  },
+  {
+    id: 'certifications',
+    target: 6,
+    suffix: '',
+    label: 'Verified Certifications',
+    icon: 'award',
+  },
+  {
+    id: 'projects',
+    target: 12,
+    suffix: '+',
+    label: 'Projects Built',
+    icon: 'folderKanban',
+  },
+];
+
+export const ACHIEVEMENT_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'hackathon', label: 'Hackathons' },
+  { id: 'coding', label: 'Coding Milestones' },
+  { id: 'award', label: 'Academic & Awards' },
+];
+
+export const honors = [
+  {
+    id: 'viksit-bharat',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    title: 'Viksit Bharat Hackathon',
+    organization: 'Government of India',
+    year: 'National Challenge',
+    role: 'Team Competitor',
+    outcome: 'Final Round Qualifier',
+    tagVariant: 'hackathon',
+    icon: 'flag',
+    iconVariant: 'gold',
+    description:
+      'Cleared the final round of the Viksit Bharat Hackathon — a national-level innovation challenge organized by the Government of India.',
+    badgeVariant: 'default',
+  },
+  {
+    id: 'guidewire-devtrails',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    title: 'GuideWire DevTrails Hackathon',
+    organization: 'GuideWire',
+    year: '2026',
+    role: 'Architecture & Problem Solving',
+    outcome: 'Phase 1 & 2 Qualified',
+    tagVariant: 'hackathon',
+    icon: 'trophy',
+    iconVariant: 'gold',
+    description:
+      'Qualified both Phase 1 & Phase 2 — demonstrating problem-solving and software architecture skills under competitive conditions.',
+    badgeVariant: 'default',
+  },
+  {
+    id: 'sih',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    title: 'Smart India Hackathon',
+    organization: 'Ministry of Education · SIH',
+    year: '2025',
+    role: 'Cross-Functional Developer',
+    outcome: 'Round 1 Qualifier',
+    tagVariant: 'hackathon',
+    icon: 'zap',
+    iconVariant: 'silver',
+    description:
+      'Successfully cleared Round 1 of SIH — collaborated on solving national-level problem statements with a cross-functional team.',
+    badgeVariant: 'default',
+  },
+  {
+    id: 'adobe-india',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    title: 'Adobe India Hackathon',
+    organization: 'Adobe',
+    year: '2025',
+    role: 'Prototype Developer',
+    outcome: 'Participant',
+    tagVariant: 'hackathon',
+    icon: 'palette',
+    iconVariant: 'purple',
+    description:
+      "Participated in Adobe's innovation challenge — building rapid prototypes and collaborating across product and engineering tracks.",
+    badgeVariant: 'default',
+  },
+  {
+    id: 'academic-excellence',
+    category: 'award',
+    categoryLabel: 'Academic',
+    title: 'Academic Excellence',
+    organization: 'Parul University',
+    year: '2024–Present',
+    role: 'B.Tech CSE (AI&ML) Student',
+    outcome: 'CGPA: 9.09 / 10',
+    tagVariant: 'academic',
+    icon: 'graduationCap',
+    iconVariant: 'green',
+    description:
+      'Maintaining a CGPA of 9.09/10 in B.Tech CSE (AI&ML) at Parul University — consistently among the top performers in the department.',
+    badgeVariant: 'academic',
+  },
+  {
+    id: 'leetcode-milestone',
+    category: 'coding',
+    categoryLabel: 'Competitive Programming',
+    title: 'LeetCode Problem-Solving Milestone',
+    organization: 'LeetCode',
+    year: '2024–Present',
+    role: 'DSA & Algorithms',
+    outcome: '400+ Problems Solved',
+    tagVariant: 'cp',
+    icon: 'code',
+    iconVariant: 'orange',
+    description:
+      'Solved problems spanning arrays, graphs, dynamic programming, and system design while sharpening algorithmic fluency.',
+    badgeVariant: 'default',
+  },
+];
+
+export { codingProfiles, socialLinks } from './socials';

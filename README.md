@@ -1,6 +1,6 @@
 # Mahika Mangaonkar — Portfolio
 
-A personal portfolio website showcasing AI/ML and Full-Stack development projects, technical competencies, certifications, and an integrated **360dialog WhatsApp Business API** contact notification backend.
+A personal developer portfolio built with **React + Vite** and a **Node.js + Express** contact notification backend integrated with the **360dialog WhatsApp Business API**.
 
 ---
 
@@ -9,89 +9,92 @@ A personal portfolio website showcasing AI/ML and Full-Stack development project
 ```text
 Portfolio/
 ├── frontend/
-│   ├── index.html                  # Main portfolio landing page
-│   ├── projects.html               # Dedicated projects showcase page
-│   ├── css/
-│   │   └── style.css               # Main styling & visual design system
-│   ├── js/
-│   │   ├── main.js                 # Landing page interactivity & contact handler
-│   │   └── projects.js             # Projects page filtering, 3D tilt & cursor effects
-│   └── assets/
-│       ├── images/                 # Portfolio showcase images & icons
-│       └── documents/              # Professional documents (Mahika_Mangaonkar_Resume.pdf)
+│   ├── index.html                  # Vite entry HTML + SEO metadata
+│   ├── vite.config.js              # Vite config, vendor chunking & SEO domain hook
+│   ├── vercel.json                 # SPA rewrite rules for Vercel
+│   ├── .env.example                # Frontend env template (VITE_API_URL, VITE_SITE_URL)
+│   ├── public/
+│   │   ├── _redirects              # SPA fallback for Netlify / Render Static Sites
+│   │   ├── robots.txt              # Crawler directives
+│   │   ├── sitemap.xml             # Route sitemap
+│   │   └── assets/
+│   │       ├── images/             # WebP project screenshots, illustration & logo
+│   │       └── documents/          # Mahika_Mangaonkar_Resume.pdf
+│   └── src/
+│       ├── components/             # Reusable UI, navigation, SEO, & section modules
+│       ├── data/                   # Centralized projects, skills, education, socials, etc.
+│       ├── hooks/                  # Scroll-spy & reduced-motion hooks
+│       ├── pages/                  # Home, Projects gallery, & ProjectDetails case studies
+│       ├── sections/               # Hero, CodingProfiles, Contact, FeaturedProjects
+│       ├── services/               # Centralized backend API client (api.js)
+│       └── styles/                 # Design tokens, globals, components, responsive CSS
 │
 ├── backend/
-│   ├── server.js                   # Express API server & contact route handling
-│   ├── whatsapp.js                 # 360dialog WhatsApp API integration module
-│   ├── package.json                # Backend dependencies & script definitions
-│   ├── .env.example                # Environment variables template
-│   └── .gitignore                  # Backend ignore rules
+│   ├── server.js                   # Express server, CORS, rate limiting & /api/contact
+│   ├── whatsapp.js                 # 360dialog WhatsApp API service
+│   ├── package.json                # Backend dependencies
+│   └── .env.example                # Backend environment variables template
 │
-├── README.md                       # Project documentation
-└── .gitignore                      # Root repository ignore configuration
+└── README.md
 ```
 
 ---
 
 ## 🚀 Getting Started Locally
 
-### 1. Frontend
-You can serve the static frontend files from the `frontend/` directory using any HTTP server:
-
+### 1. Backend
 ```bash
-# Option A: Using npx serve
-npx serve frontend -p 5500
-
-# Option B: VS Code Live Server extension
-# Open frontend/index.html and click "Go Live" (defaults to http://127.0.0.1:5500)
-```
-
-### 2. Backend
-The backend runs on **Node.js + Express** to process contact form submissions and dispatch real-time notifications to WhatsApp via 360dialog.
-
-```bash
-# Navigate to backend directory
 cd backend
-
-# Install dependencies
 npm install
-
-# Start local server
+cp .env.example .env
 npm start
 ```
+Runs on `http://localhost:5000` (or `process.env.PORT`).
 
-The backend server will launch on port `5000` (or `process.env.PORT`).
+### 2. Frontend
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+Runs on `http://localhost:5173`.
 
 ---
 
 ## 🔐 Environment Variables
 
-Create a `.env` file inside the `backend/` directory by copying `.env.example`:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-Configure your environment variables inside `backend/.env`:
-
+### Backend (`backend/.env`)
 ```env
 D360_API_KEY=your_360dialog_api_key
-D360_API_URL=https://waba-v2.360dialog.io
-D360_PHONE_NUMBER=your_whatsapp_business_number
-D360_TEMPLATE_NAME=portfolio_contact_notification
-D360_TEMPLATE_LANGUAGE=en
+D360_API_URL=https://waba-sandbox.360dialog.io
+MY_WHATSAPP_NUMBER=your_whatsapp_number
 MY_NAME=Mahika
 PORT=5000
-FRONTEND_URL=http://127.0.0.1:5500
+FRONTEND_URL=http://localhost:5173
 ```
 
-> [!IMPORTANT]
-> Never commit `.env` or sensitive API keys to source control. The root `.gitignore` excludes `.env` files automatically.
+### Frontend (`frontend/.env`)
+```env
+VITE_API_URL=http://localhost:5000
+# VITE_SITE_URL=https://your-portfolio-domain.com
+```
+> Keep all 360dialog API credentials exclusively in `backend/.env`. Never put secrets in `VITE_*` variables.
 
 ---
 
-## 🌐 Deployment Setup
+## 🌐 Production Build & Deployment
 
-- **Frontend**: Deploy the `frontend/` directory to static hosting platforms like Vercel, Netlify, or GitHub Pages.
-- **Backend**: Deploy the `backend/` directory to Node.js hosting platforms like Render, Railway, or Heroku.
-- Set `window.PORTFOLIO_API_URL = "https://your-backend-service.onrender.com"` in `frontend/js/main.js` or via environment config when pointing to a production backend URL.
+### Frontend (Vercel / Netlify / Render Static Site)
+- **Root Directory**: `frontend`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**:
+  - `VITE_API_URL=https://portfolio-api-aquz.onrender.com` (or your deployed backend URL)
+  - `VITE_SITE_URL=https://your-deployed-frontend-domain` (stamps canonical URLs, `sitemap.xml`, and `robots.txt` during build)
+- **SPA Routing**: Handled automatically via `frontend/vercel.json` (Vercel) and `frontend/public/_redirects` (Netlify / Render Static Sites).
+
+### Backend (Render / Railway / Node Host)
+- **Root Directory**: `backend`
+- **Start Command**: `npm start`
+- **Environment Variables**: `D360_API_KEY`, `D360_API_URL`, `MY_WHATSAPP_NUMBER`, `FRONTEND_URL` (set to your live frontend origin).
