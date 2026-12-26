@@ -65,10 +65,23 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-            motion: ['framer-motion'],
-            icons: ['lucide-react'],
+          manualChunks(id) {
+            const normalized = id.replace(/\\/g, '/');
+            if (
+              normalized.includes('/node_modules/react/') ||
+              normalized.includes('/node_modules/react-dom/') ||
+              normalized.includes('/node_modules/scheduler/') ||
+              normalized.includes('/node_modules/react-router')
+            ) {
+              return 'react-vendor';
+            }
+            if (normalized.includes('/node_modules/framer-motion/')) {
+              return 'motion';
+            }
+            if (normalized.includes('/node_modules/lucide-react/')) {
+              return 'icons';
+            }
+            return undefined;
           },
         },
       },

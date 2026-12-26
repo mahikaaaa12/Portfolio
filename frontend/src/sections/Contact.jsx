@@ -16,6 +16,7 @@ import { brandInfo, socialProfilesList } from '../data/socials';
 import { trackEvent } from '../services/analytics';
 import { checkBackendHealth, submitContactForm } from '../services/api';
 import Button from '../components/Button';
+import ErrorBoundary from '../components/ErrorBoundary';
 import { DivineDogs } from '../components/effects';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
@@ -425,7 +426,9 @@ export default function Contact() {
       </div>
 
       <div className="contact-divine-stage container">
-        <DivineDogs />
+        <ErrorBoundary fallback={null}>
+          <DivineDogs />
+        </ErrorBoundary>
       </div>
     </section>
   );

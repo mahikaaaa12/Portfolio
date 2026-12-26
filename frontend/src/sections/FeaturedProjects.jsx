@@ -7,6 +7,7 @@ import {
   zanpakutoShowcaseProjects,
 } from '../data/projects';
 import { useReducedMotionPref } from '../hooks/useReducedMotion';
+import ErrorBoundary from '../components/ErrorBoundary';
 import SectionHeading from '../components/SectionHeading';
 import { SmokeTransition, ZanpakutoProjects } from '../components/effects';
 
@@ -351,12 +352,14 @@ export default function FeaturedProjects({
       className="page4 section-shell section-surface-secondary projects-showcase-section"
       id="projects"
     >
-      <SmokeTransition
-        mode="reveal"
-        revealPhase={smokeRevealPhase}
-        secondsRemaining={isStaticMode ? 0 : secondsRemaining}
-        onBypass={handleBypass}
-      />
+      <ErrorBoundary fallback={null}>
+        <SmokeTransition
+          mode="reveal"
+          revealPhase={smokeRevealPhase}
+          secondsRemaining={isStaticMode ? 0 : secondsRemaining}
+          onBypass={handleBypass}
+        />
+      </ErrorBoundary>
 
       <div className="projects-showcase-inner">
         <SectionHeading

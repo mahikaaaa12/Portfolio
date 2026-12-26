@@ -1224,6 +1224,16 @@ describe('Production ErrorBoundary resilience', () => {
       expect(screen.getByRole('heading', { level: 1, name: /unable to render this view cleanly/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /reload portfolio/i })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
+
+      const { container: isolated } = render(
+        <div>
+          <span data-testid="sibling-content">Portfolio Intact</span>
+          <ErrorBoundary fallback={null}>
+            <BrokenChild />
+          </ErrorBoundary>
+        </div>
+      );
+      expect(isolated.querySelector('[data-testid="sibling-content"]')).toHaveTextContent('Portfolio Intact');
     } finally {
       consoleErrorSpy.mockRestore();
     }

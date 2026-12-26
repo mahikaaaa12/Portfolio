@@ -5,6 +5,7 @@ import { certifications } from '../../data/certifications';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
 import { useReducedMotionPref } from '../../hooks/useReducedMotion';
 import { BlackwhipConnections } from '../effects';
+import ErrorBoundary from '../ErrorBoundary';
 import SectionHeading from '../SectionHeading';
 import CertificationCard from './CertificationCard';
 import { resolveCertificateUrl } from './certPreview';
@@ -378,11 +379,13 @@ export default function CertificationsSection() {
           aria-label="Certifications horizontal scroll track"
         >
           <div ref={trackRef} className="cert-h-track">
-            <BlackwhipConnections
-              ref={blackwhipRef}
-              totalCards={total}
-              reducedMotion={reducedMotion}
-            />
+            <ErrorBoundary fallback={null}>
+              <BlackwhipConnections
+                ref={blackwhipRef}
+                totalCards={total}
+                reducedMotion={reducedMotion}
+              />
+            </ErrorBoundary>
 
             {certifications.map((cert, idx) => {
               const revealThreshold = Math.min(0.85, idx * 0.24);

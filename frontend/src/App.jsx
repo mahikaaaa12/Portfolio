@@ -33,8 +33,12 @@ export default function App() {
       <BrowserRouter>
         <ErrorBoundary>
           <ScrollManager>
-            <BackgroundEffects />
-            <IceFlowerProgress />
+            <ErrorBoundary fallback={null}>
+              <BackgroundEffects />
+            </ErrorBoundary>
+            <ErrorBoundary fallback={null}>
+              <IceFlowerProgress />
+            </ErrorBoundary>
             <a href="#main-content" className="skip-link">
               Skip to main content
             </a>

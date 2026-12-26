@@ -28,6 +28,9 @@ export default class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      if (this.props.fallback !== undefined) {
+        return this.props.fallback;
+      }
       return (
         <main id="main-content" className="error-boundary-fallback" role="alert">
           <div className="error-boundary-card">

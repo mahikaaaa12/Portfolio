@@ -6,6 +6,7 @@ import { useMobileViewport } from '../hooks/useMobileViewport';
 import { useReducedMotionPref } from '../hooks/useReducedMotion';
 import { trackEvent } from '../services/analytics';
 import Button from '../components/Button';
+import ErrorBoundary from '../components/ErrorBoundary';
 import SocialLinks from '../components/SocialLinks';
 import {
   ExplosionCluster,
@@ -51,12 +52,14 @@ export default function Hero() {
     <section className="page1 hero-landing" id="home" ref={heroSectionRef}>
       {/* Full-viewport Golden Starburst Clusters & Click SparkBurst */}
       <div className="hero-explosion-backdrop" ref={explosionStageRef}>
-        <ExplosionCluster burstsRef={burstsRef} />
-        <SparkBurst
-          targetRef={heroSectionRef}
-          burstsRef={burstsRef}
-          containerRef={explosionStageRef}
-        />
+        <ErrorBoundary fallback={null}>
+          <ExplosionCluster burstsRef={burstsRef} />
+          <SparkBurst
+            targetRef={heroSectionRef}
+            burstsRef={burstsRef}
+            containerRef={explosionStageRef}
+          />
+        </ErrorBoundary>
       </div>
 
       {/* Layer 4: Foreground Hero Content */}
