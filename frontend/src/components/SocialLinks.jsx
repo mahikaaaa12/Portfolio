@@ -12,14 +12,20 @@ const ICON_MAP = {
 
 export default function SocialLinks({
   includeEmail = false,
+  ids = null,
+  showLabels = false,
   location = 'section',
   className = 'hero-socials',
   itemClassName = 'social-icon',
   size = 18,
 }) {
-  const items = includeEmail
+  let items = includeEmail
     ? socialProfilesList
     : socialProfilesList.filter((item) => item.id !== 'email');
+
+  if (Array.isArray(ids) && ids.length > 0) {
+    items = items.filter((item) => ids.includes(item.id));
+  }
 
   return (
     <div className={className}>
@@ -33,7 +39,7 @@ export default function SocialLinks({
           <a
             key={item.id}
             href={item.url}
-            className={itemClassName}
+            className={`${itemClassName}${showLabels ? ' social-icon--labeled' : ''}`}
             aria-label={item.label}
             title={item.label}
             onClick={() =>
@@ -45,6 +51,7 @@ export default function SocialLinks({
             {...externalProps}
           >
             <Icon size={size} aria-hidden="true" />
+            {showLabels && <span>{item.label}</span>}
           </a>
         );
       })}

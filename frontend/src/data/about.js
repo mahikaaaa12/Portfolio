@@ -1,11 +1,21 @@
 export const aboutContent = {
   label: 'Background & Focus',
   title: 'ABOUT ME',
+  sectionIdentifier: '01 / ABOUT ME',
+  editorialHeading: 'Beyond the Code.',
   lead:
     "I'm Mahika Mangaonkar, a second-year Computer Science Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Parul University, Vadodara.",
   paragraphs: [
     'My work centers on turning machine learning and structured data pipelines into practical, usable software. Across builds like TrustGraph (digital trust and security) and ERFlow (Emergency Room patient-flow forecasting), I focus on connecting AI/ML models and backend APIs with clear full-stack interfaces.',
     'Alongside academic coursework, I strengthen my engineering fundamentals through data engineering coursework, algorithmic problem-solving, and national hackathons — and I am actively seeking Software Engineer, AI/ML, and Data Engineering opportunities.',
+  ],
+  philosophyPlaceholder:
+    'I believe great engineering goes beyond writing code — it is about understanding problems, thinking critically, and building intelligent systems that make a meaningful difference. I focus on turning complex ideas into practical, reliable solutions through continuous learning, experimentation, and thoughtful design.',
+  interests: [
+    'Artificial Intelligence',
+    'Full Stack Development',
+    'Data Engineering',
+    'Software Engineering',
   ],
   quickFacts: [
     { id: 'location', icon: 'mapPin', label: 'Location', value: 'Vadodara, Gujarat, India' },

@@ -77,11 +77,19 @@ export default function AchievementsSection() {
   const visibleHonors =
     activeCategory === 'all'
       ? honors
-      : honors.filter((item) => item.category === activeCategory);
+      : honors.filter((item) => {
+          if (activeCategory === 'hackathon') {
+            return item.category === 'hackathon' || item.category === 'competition';
+          }
+          if (activeCategory === 'coding') {
+            return item.category === 'coding' || item.category === 'technical';
+          }
+          return item.category === activeCategory;
+        });
 
   return (
     <section
-      className="achievements section-shell section-surface-primary"
+      className="achievements section-shell section-surface-secondary"
       id="achievements"
     >
       <SectionHeading label="Recognition" title="ACHIEVEMENTS & HACKATHONS" />

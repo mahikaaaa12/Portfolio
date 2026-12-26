@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { motion } from 'framer-motion';
 import {
   Activity,
   Atom,
@@ -24,6 +25,7 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react';
+import { useReducedMotionPref } from '../../hooks/useReducedMotion';
 
 const SKILL_ICON_MAP = {
   activity: Activity,
@@ -51,16 +53,89 @@ const SKILL_ICON_MAP = {
   zap: Zap,
 };
 
-function SkillCard({ skill, variant = 'primary' }) {
+function SkillCard({
+  skill,
+  variant = 'primary',
+  layoutId = null,
+  transition = undefined,
+  initial = undefined,
+  animate = undefined,
+  onClick = undefined,
+  interactive = false,
+  gravityState = undefined,
+  ariaLabel = undefined,
+  className = '',
+}) {
+  const reducedMotion = useReducedMotionPref();
   const Icon = SKILL_ICON_MAP[skill.icon] || Code2;
 
-  return (
-    <div className={`skill-item-card skill-item-card--${variant}`}>
+  const content = (
+    <>
       <span className="skill-item-icon" aria-hidden="true">
         <Icon size={15} />
       </span>
       <span className="skill-item-label">{skill.name}</span>
-    </div>
+    </>
+  );
+
+  const classes = `skill-item-card skill-item-card--${variant} ${
+    interactive ? 'skill-item-card--interactive' : ''
+  } ${className}`.trim();
+
+  const sharedDataAttrs = {
+    'data-skill-id': skill.id,
+    ...(gravityState ? { 'data-gravity-state': gravityState } : {}),
+  };
+
+  if (interactive) {
+    const ButtonTag = reducedMotion || !layoutId ? 'button' : motion.button;
+    const motionProps =
+      reducedMotion || !layoutId
+        ? {}
+        : {
+            layoutId,
+            transition,
+            initial,
+            animate,
+          };
+
+    const isClickable = !gravityState || gravityState === 'FLOATING';
+
+    return (
+      <ButtonTag
+        type="button"
+        onClick={isClickable ? onClick : undefined}
+        aria-pressed={gravityState ? gravityState !== 'FLOATING' : undefined}
+        aria-disabled={!isClickable ? 'true' : undefined}
+        aria-label={ariaLabel || skill.name}
+        className={classes}
+        {...sharedDataAttrs}
+        {...motionProps}
+      >
+        {content}
+      </ButtonTag>
+    );
+  }
+
+  if (reducedMotion || !layoutId) {
+    return (
+      <div className={classes} {...sharedDataAttrs}>
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      layoutId={layoutId}
+      transition={transition}
+      initial={initial}
+      animate={animate}
+      className={classes}
+      {...sharedDataAttrs}
+    >
+      {content}
+    </motion.div>
   );
 }
 

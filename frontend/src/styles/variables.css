@@ -1,129 +1,156 @@
 /* =========================================
-   DESIGN SYSTEM TOKENS
-   Direction: Dark Futuristic + Editorial
+   ANTIGRAVITY DESIGN SYSTEM TOKENS
+   Direction: Dark Cinematic + Editorial
    ========================================= */
 :root {
-  /* ── Color Palette ── */
-  --color-bg-primary: #0B0B10;
-  --color-bg-secondary: #12121A;
-  --color-bg-card: #181823;
-  --color-bg-card-hover: #1E1E2C;
-  --color-bg-elevated: rgba(24, 24, 35, 0.85);
-  --color-bg-nav-scrolled: rgba(11, 11, 16, 0.9);
-  --color-bg-nav-mobile: rgba(11, 11, 16, 0.97);
-  --color-bg-scrim: rgba(11, 11, 16, 0.6);
+  /* ── Surface Palette ── */
+  --color-bg-obsidian: #090B10;
+  --color-bg-graphite: #171B24;
+  --color-bg-surface-alt: #252B35;
 
-  /* ── Accents ── */
-  --color-accent-primary: #8B5CF6;
-  --color-accent-primary-rgb: 139, 92, 246;
-  --color-accent-secondary: #A78BFA;
-  --color-accent-supporting: #67E8F9;
-  --color-accent-dim: rgba(139, 92, 246, 0.12);
-  --color-accent-dim-hover: rgba(139, 92, 246, 0.22);
-  --color-accent-supporting-dim: rgba(103, 232, 249, 0.1);
-  --color-accent-supporting-border: rgba(103, 232, 249, 0.28);
+  --color-bg-primary: #090B10;
+  --color-bg-secondary: #171B24;
+  --color-bg-surface: #252B35;
+  --color-bg-card: #171B24;
+  --color-bg-card-hover: #1D222D;
+  --color-bg-elevated: rgba(23, 27, 36, 0.84);
+  --color-bg-glass: rgba(23, 27, 36, 0.68);
+  --color-bg-nav-scrolled: rgba(9, 11, 16, 0.88);
+  --color-bg-nav-mobile: rgba(9, 11, 16, 0.96);
+  --color-bg-scrim: rgba(9, 11, 16, 0.72);
+
+  /* ── Primary UI Accent (Ember Orange & Amber Gold) ── */
+  --color-ember: #FF873D;
+  --color-amber: #FFB347;
+  --color-accent-primary: #FF873D;
+  --color-accent-primary-rgb: 255, 135, 61;
+  --color-accent-secondary: #FFB347;
+  --color-accent-supporting: #FFB347;
+  --color-accent-dim: rgba(255, 135, 61, 0.12);
+  --color-accent-dim-hover: rgba(255, 135, 61, 0.22);
+  --color-accent-supporting-dim: rgba(255, 179, 71, 0.1);
+  --color-accent-supporting-border: rgba(255, 179, 71, 0.3);
+
+  /* ── Domain-Scoped Effect Accents (Isolated by System) ── */
+  /* Purple: Project-section smoke effects ONLY */
+  --color-effect-smoke: #A78BFA;
+  --color-effect-smoke-rgb: 167, 139, 250;
+  --color-effect-smoke-dim: rgba(167, 139, 250, 0.14);
+  --color-effect-smoke-border: rgba(167, 139, 250, 0.28);
+
+  /* Green: Blackwhip-inspired certificate animations ONLY */
+  --color-effect-blackwhip: #64D995;
+  --color-effect-blackwhip-rgb: 100, 217, 149;
+  --color-effect-blackwhip-dim: rgba(100, 217, 149, 0.12);
+  --color-effect-blackwhip-border: rgba(100, 217, 149, 0.28);
+
+  /* Icy Blue: Ice flowers & Zero Gravity-inspired effects ONLY */
+  --color-effect-ice: #8EDFFF;
+  --color-effect-ice-rgb: 142, 223, 255;
+  --color-effect-ice-dim: rgba(142, 223, 255, 0.12);
+  --color-effect-ice-border: rgba(142, 223, 255, 0.3);
 
   /* ── Typography Colors ── */
-  --color-text-primary: #F5F3FF;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: rgba(245, 243, 255, 0.35);
-  --color-text-inverse: #FFFFFF;
+  --color-text-primary: #E8EDF5;
+  --color-text-secondary: #929BAA;
+  --color-text-muted: rgba(232, 237, 245, 0.42);
+  --color-text-inverse: #090B10;
 
   /* ── Borders & Dividers ── */
-  --color-border: rgba(139, 92, 246, 0.2);
-  --color-border-strong: rgba(139, 92, 246, 0.45);
-  --color-border-subtle: rgba(245, 243, 255, 0.08);
-  --color-border-control: rgba(245, 243, 255, 0.22);
+  --color-border: rgba(232, 237, 245, 0.11);
+  --color-border-strong: rgba(255, 135, 61, 0.42);
+  --color-border-subtle: rgba(232, 237, 245, 0.07);
+  --color-border-control: rgba(232, 237, 245, 0.2);
 
   /* ── Semantic & Status Colors ── */
-  --color-success: #34D399;
-  --color-success-bg: rgba(52, 211, 153, 0.1);
-  --color-success-border: rgba(52, 211, 153, 0.28);
+  --color-success: #64D995;
+  --color-success-bg: rgba(100, 217, 149, 0.1);
+  --color-success-border: rgba(100, 217, 149, 0.28);
 
-  --color-warning: #FBBF24;
-  --color-warning-bg: rgba(251, 191, 36, 0.1);
-  --color-warning-border: rgba(251, 191, 36, 0.24);
+  --color-warning: #FFB347;
+  --color-warning-bg: rgba(255, 179, 71, 0.1);
+  --color-warning-border: rgba(255, 179, 71, 0.28);
 
   --color-error: #F87171;
-  --color-neutral: #A1A1AA;
-  --color-neutral-bg: rgba(161, 161, 170, 0.1);
-  --color-neutral-border: rgba(161, 161, 170, 0.22);
+  --color-neutral: #929BAA;
+  --color-neutral-bg: rgba(146, 155, 170, 0.1);
+  --color-neutral-border: rgba(146, 155, 170, 0.24);
 
-  /* ── Category & Badge Accents ── */
-  --color-badge-primary: #C084FC;
-  --color-badge-primary-bg: rgba(192, 132, 252, 0.08);
-  --color-badge-primary-border: rgba(192, 132, 252, 0.28);
+  /* ── Unified UI Surface & Accent Mapping (No Mixed Decorative Hues) ── */
+  --color-badge-primary: #FF873D;
+  --color-badge-primary-bg: rgba(255, 135, 61, 0.09);
+  --color-badge-primary-border: rgba(255, 135, 61, 0.28);
 
-  --color-badge-web: #67E8F9;
-  --color-badge-web-bg: rgba(103, 232, 249, 0.08);
-  --color-badge-web-border: rgba(103, 232, 249, 0.28);
+  --color-badge-web: #FFB347;
+  --color-badge-web-bg: rgba(255, 179, 71, 0.09);
+  --color-badge-web-border: rgba(255, 179, 71, 0.28);
 
-  --color-badge-backend: #FB923C;
-  --color-badge-backend-bg: rgba(251, 146, 60, 0.08);
-  --color-badge-backend-border: rgba(251, 146, 60, 0.28);
+  --color-badge-backend: #FF873D;
+  --color-badge-backend-bg: rgba(255, 135, 61, 0.09);
+  --color-badge-backend-border: rgba(255, 135, 61, 0.28);
 
-  --color-badge-ai: #34D399;
-  --color-badge-ai-bg: rgba(52, 211, 153, 0.08);
-  --color-badge-ai-border: rgba(52, 211, 153, 0.28);
+  --color-badge-ai: #FFB347;
+  --color-badge-ai-bg: rgba(255, 179, 71, 0.09);
+  --color-badge-ai-border: rgba(255, 179, 71, 0.28);
 
-  --color-badge-db: #38BDF8;
-  --color-badge-db-bg: rgba(56, 189, 248, 0.08);
-  --color-badge-db-border: rgba(56, 189, 248, 0.28);
+  --color-badge-db: #E8EDF5;
+  --color-badge-db-bg: rgba(232, 237, 245, 0.07);
+  --color-badge-db-border: rgba(232, 237, 245, 0.18);
 
-  --color-badge-tool: #F59E0B;
-  --color-badge-tool-bg: rgba(245, 158, 11, 0.08);
-  --color-badge-tool-border: rgba(245, 158, 11, 0.28);
+  --color-badge-tool: #929BAA;
+  --color-badge-tool-bg: rgba(146, 155, 170, 0.08);
+  --color-badge-tool-border: rgba(146, 155, 170, 0.22);
 
-  --color-badge-api: #A78BFA;
-  --color-badge-api-bg: rgba(167, 139, 250, 0.08);
-  --color-badge-api-border: rgba(167, 139, 250, 0.28);
+  --color-badge-api: #FF873D;
+  --color-badge-api-bg: rgba(255, 135, 61, 0.09);
+  --color-badge-api-border: rgba(255, 135, 61, 0.28);
 
-  /* ── Brand / Honor Tokens ── */
-  --color-gold: #F59E0B;
-  --color-gold-bg: rgba(245, 158, 11, 0.1);
-  --color-gold-border: rgba(245, 158, 11, 0.28);
+  /* ── Honor & Brand Tokens (Aligned to Obsidian / Ember / Amber) ── */
+  --color-gold: #FFB347;
+  --color-gold-bg: rgba(255, 179, 71, 0.1);
+  --color-gold-border: rgba(255, 179, 71, 0.28);
 
-  --color-silver: #94A3B8;
-  --color-silver-bg: rgba(148, 163, 184, 0.1);
-  --color-silver-border: rgba(148, 163, 184, 0.28);
+  --color-silver: #E8EDF5;
+  --color-silver-bg: rgba(232, 237, 245, 0.08);
+  --color-silver-border: rgba(232, 237, 245, 0.2);
 
-  --color-orange: #F97316;
-  --color-orange-bg: rgba(249, 115, 22, 0.1);
-  --color-orange-border: rgba(249, 115, 22, 0.28);
+  --color-orange: #FF873D;
+  --color-orange-bg: rgba(255, 135, 61, 0.1);
+  --color-orange-border: rgba(255, 135, 61, 0.28);
 
-  --color-brand-aws: #FF9900;
-  --color-brand-aws-bg: rgba(255, 153, 0, 0.1);
-  --color-brand-aws-border: rgba(255, 153, 0, 0.28);
+  --color-brand-aws: #FFB347;
+  --color-brand-aws-bg: rgba(255, 179, 71, 0.1);
+  --color-brand-aws-border: rgba(255, 179, 71, 0.28);
 
-  --color-brand-nptel: #60A5FA;
-  --color-brand-nptel-bg: rgba(96, 165, 250, 0.1);
-  --color-brand-nptel-border: rgba(96, 165, 250, 0.28);
+  --color-brand-nptel: #E8EDF5;
+  --color-brand-nptel-bg: rgba(232, 237, 245, 0.08);
+  --color-brand-nptel-border: rgba(232, 237, 245, 0.22);
 
-  --color-brand-ibm: #6382FF;
-  --color-brand-ibm-bg: rgba(99, 130, 255, 0.1);
-  --color-brand-ibm-border: rgba(99, 130, 255, 0.28);
+  --color-brand-ibm: #E8EDF5;
+  --color-brand-ibm-bg: rgba(232, 237, 245, 0.08);
+  --color-brand-ibm-border: rgba(232, 237, 245, 0.22);
 
-  --color-brand-nvidia: #76B900;
-  --color-brand-nvidia-bg: rgba(118, 185, 0, 0.1);
-  --color-brand-nvidia-border: rgba(118, 185, 0, 0.28);
+  --color-brand-nvidia: #64D995;
+  --color-brand-nvidia-bg: rgba(100, 217, 149, 0.1);
+  --color-brand-nvidia-border: rgba(100, 217, 149, 0.28);
 
-  --color-brand-leetcode: #FFA116;
-  --color-brand-leetcode-bg: rgba(255, 161, 22, 0.1);
-  --color-brand-leetcode-border: rgba(255, 161, 22, 0.28);
+  --color-brand-leetcode: #FFB347;
+  --color-brand-leetcode-bg: rgba(255, 179, 71, 0.1);
+  --color-brand-leetcode-border: rgba(255, 179, 71, 0.28);
 
-  --color-brand-hackerrank: #00EA64;
+  --color-brand-hackerrank: #E8EDF5;
 
   /* ── Controlled Editorial Gradients ── */
-  --gradient-accent: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
-  --gradient-violet: linear-gradient(90deg, #8B5CF6 0%, #A78BFA 100%);
-  --gradient-text: linear-gradient(90deg, #A78BFA 0%, #67E8F9 100%);
-  --gradient-fallback: linear-gradient(135deg, #181823 0%, #24193E 100%);
-  --color-grid-line: rgba(139, 92, 246, 0.07);
-  --color-node-stroke: rgba(103, 232, 249, 0.16);
+  --gradient-accent: linear-gradient(135deg, #FF873D 0%, #FFB347 100%);
+  --gradient-ember: linear-gradient(90deg, #FF873D 0%, #FFB347 100%);
+  --gradient-violet: var(--gradient-ember);
+  --gradient-text: linear-gradient(90deg, #FF873D 0%, #FFB347 55%, #E8EDF5 100%);
+  --gradient-fallback: linear-gradient(135deg, #171B24 0%, #252B35 100%);
 
   /* ── Typography ── */
-  --font-heading: 'Sora', sans-serif;
+  --font-heading: 'Space Grotesk', 'Sora', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   --text-2xs: 0.6875rem;   /* 11px */
   --text-xs: 0.75rem;      /* 12px */
@@ -149,7 +176,7 @@
 
   --tracking-tight: -0.025em;
   --tracking-wide: 0.06em;
-  --tracking-label: 0.22em;
+  --tracking-label: 0.2em;
 
   /* ── Spacing Scale ── */
   --space-1: 0.25rem;   /* 4px */
@@ -170,7 +197,7 @@
   /* ── Layout & Containers ── */
   --container-max: 1200px;
   --container-narrow: 1100px;
-  --section-pad-y: 104px;
+  --section-pad-y: 108px;
   --section-pad-x: 60px;
 
   /* ── Border Radii ── */
@@ -180,27 +207,33 @@
   --radius-pill: 9999px;
   --radius-full: 50%;
 
-  /* ── Elevation & Shadows (Restrained) ── */
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48);
-  --shadow-accent: 0 6px 20px rgba(139, 92, 246, 0.24);
-  --shadow-focus: 0 0 0 3px rgba(139, 92, 246, 0.25);
-  --shadow-error-focus: 0 0 0 3px rgba(248, 113, 113, 0.2);
+  /* ── Elevation & Shadows (Cinematic & Controlled) ── */
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.58);
+  --shadow-accent: 0 8px 24px rgba(255, 135, 61, 0.25);
+  --shadow-focus: 0 0 0 3px rgba(255, 135, 61, 0.28);
+  --shadow-error-focus: 0 0 0 3px rgba(248, 113, 113, 0.22);
 
   /* ── Motion & Transitions ── */
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --duration-slow: 400ms;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 420ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: var(--duration-fast) var(--ease-standard);
   --transition-base: var(--duration-base) var(--ease-standard);
   --transition-slow: var(--duration-slow) var(--ease-standard);
 
   /* ── Z-Index Layers ── */
+  --z-bg: 0;
   --z-base: 1;
+  --z-effect: 2;
+  --z-content: 5;
   --z-sticky: 500;
   --z-nav: 1000;
   --z-skip: 2000;
   --z-cursor: 9999;
+
+  /* ── Coordinated Scroll Progress (updated via ScrollManager) ── */
+  --scroll-progress: 0;
 }

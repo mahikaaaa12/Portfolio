@@ -1,10 +1,8 @@
 import { useMemo } from 'react';
 import AboutSection from '../components/about/AboutSection';
 import AchievementsSection from '../components/achievements/AchievementsSection';
-import DeveloperActivitySection from '../components/activity/DeveloperActivitySection';
 import CertificationsSection from '../components/certifications/CertificationsSection';
 import EducationSection from '../components/education/EducationSection';
-import ExperienceSection from '../components/experience/ExperienceSection';
 import SeoHead from '../components/SeoHead';
 import { getSiteOrigin } from '../utils/site';
 import SkillsSection from '../components/skills/SkillsSection';
@@ -65,10 +63,8 @@ export default function Home() {
         <SkillsSection />
         <FeaturedProjects />
         <EducationSection />
-        <ExperienceSection />
         <AchievementsSection />
         <CertificationsSection />
-        <DeveloperActivitySection />
         <Contact />
       </main>
     </>

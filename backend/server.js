@@ -1,198 +1,302 @@
+const crypto = require('node:crypto');
 const express = require('express');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
-const { sendWhatsAppNotification } = require('./whatsapp');
+const { getTwilioConfig, isTwilioConfigured, sendSmsNotification } = require('./sms');
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+const DUPLICATE_WINDOW_MS = 60 * 1000;
+const MAX_DUPLICATE_CACHE = 500;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Environment variable validation on startup
-function checkEnvVariables() {
-  console.log('--- Checking Server Environment Configuration ---');
-  const requiredVars = [
-    'D360_API_KEY',
-    'D360_API_URL',
-    'MY_WHATSAPP_NUMBER'
-  ];
+function sanitizeSingleLine(value) {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[<>]/g, '')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-  let missing = false;
-  for (const varName of requiredVars) {
-    const val = process.env[varName] || (varName === 'MY_WHATSAPP_NUMBER' ? process.env.D360_PHONE_NUMBER : null);
-    if (!val || val.includes('your_') || val.includes('placeholder')) {
-      console.warn(`⚠️ WARNING: Environment variable ${varName} is missing or contains placeholder default.`);
-      missing = true;
-    } else {
-      console.log(`✅ ${varName} configured.`);
-    }
+function sanitizeMultiline(value) {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[<>]/g, '')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim();
+}
+
+function isValidEmail(email) {
+  return typeof email === 'string' && EMAIL_REGEX.test(email.trim());
+}
+
+function extractSubjectAndBody(rawSubject, rawMessage) {
+  const cleanSubject = sanitizeSingleLine(rawSubject);
+  const cleanMessage = sanitizeMultiline(rawMessage);
+
+  if (cleanSubject) {
+    return { subject: cleanSubject, message: cleanMessage };
   }
 
-  if (missing) {
-    console.warn('⚠️ 360dialog Sandbox integration is unconfigured or using template defaults. WhatsApp notifications will not be delivered until valid credentials are set in backend/.env.');
+  // Backward compatibility if a client prepends "Subject: ..." to message
+  const match = cleanMessage.match(/^Subject:\s*([^\n]+)\n+([\s\S]+)$/i);
+  if (match) {
+    return {
+      subject: sanitizeSingleLine(match[1]),
+      message: sanitizeMultiline(match[2]),
+    };
+  }
+
+  return { subject: '', message: cleanMessage };
+}
+
+function checkEnvVariables() {
+  console.log('--- Checking Server Environment Configuration ---');
+  const twilio = getTwilioConfig(process.env);
+  if (twilio.configured) {
+    console.log('✅ Twilio SMS configuration ready.');
   } else {
-    console.log('🚀 360dialog Sandbox Environment configuration complete.');
+    console.warn(
+      `⚠️ Twilio SMS is not configured (missing/invalid: ${twilio.missing.join(', ')}). Contact SMS delivery will return 503 until configured.`
+    );
   }
   console.log('--------------------------------------------------');
 }
 
-checkEnvVariables();
+function createApp({ smsSender = sendSmsNotification, env = process.env } = {}) {
+  const app = express();
+  const recentSubmissions = new Map();
 
-// Middleware
-app.use(express.json({ limit: '10kb' }));
-
-// CORS configuration
-const allowedOrigins = [
-  'http://127.0.0.1:5500',
-  'http://localhost:5500',
-  'http://127.0.0.1:5000',
-  'http://localhost:5000',
-  'http://127.0.0.1:3000',
-  'http://localhost:3000',
-  'http://127.0.0.1:8080',
-  'http://localhost:8080'
-];
-
-if (process.env.FRONTEND_URL) {
-  allowedOrigins.push(process.env.FRONTEND_URL.replace(/\/+$/, ''));
-}
-
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      // Allow requests with no origin (like mobile apps, curl, file://, or local tools)
-      if (!origin || origin === 'null') return callback(null, true);
-      if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
-        return callback(null, true);
-      }
-      // Allow local development and deployed frontend domains (e.g. Render, GitHub Pages, Vercel, Netlify)
-      if (
-        origin.includes('localhost') ||
-        origin.includes('127.0.0.1') ||
-        origin.includes('.onrender.com') ||
-        origin.includes('.github.io') ||
-        origin.includes('.vercel.app') ||
-        origin.includes('.netlify.app')
-      ) {
-        return callback(null, true);
-      }
-      console.warn(`[CORS Blocked] Origin: ${origin}`);
-      return callback(new Error('CORS policy rejection: Origin not allowed'));
-    },
-    methods: ['POST', 'GET', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-  })
-);
-
-// Rate Limiting for Contact Route
-const contactRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes window
-  max: 20, // Reasonable limit for local dev & production contact requests
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: 'Too many contact requests from this IP. Please try again later.'
+  function buildSubmissionHash({ email, subject, message }) {
+    return crypto
+      .createHash('sha256')
+      .update(`${email.toLowerCase()}\n${subject}\n${message}`)
+      .digest('hex');
   }
-});
 
-// Helper for Email validation
-function isValidEmail(email) {
-  if (typeof email !== 'string') return false;
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email.trim());
-}
-
-// Health check endpoints
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', service: 'portfolio-backend' });
-});
-
-app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', service: 'portfolio-backend' });
-});
-
-// POST /api/contact
-app.post('/api/contact', contactRateLimiter, async (req, res) => {
-  console.log('[CONTACT] Request received');
-  try {
-    const { name, email, message, website } = req.body || {};
-
-    console.log('[CONTACT] Validating request');
-
-    // Honeypot check: If hidden 'website' field has any content, silently discard (bot detected)
-    if (website && String(website).trim() !== '') {
-      console.log('🤖 Honeypot field filled. Silently ignoring submission.');
-      return res.status(200).json({
-        success: true,
-        message: 'Message sent successfully.'
-      });
+  function isDuplicateSubmission(hash) {
+    const now = Date.now();
+    for (const [k, expiresAt] of recentSubmissions.entries()) {
+      if (expiresAt <= now) recentSubmissions.delete(k);
     }
+    const expiresAt = recentSubmissions.get(hash);
+    return Boolean(expiresAt && expiresAt > now);
+  }
 
-    // Input sanitization & validation
-    const trimmedName = typeof name === 'string' ? name.trim() : '';
-    const trimmedEmail = typeof email === 'string' ? email.trim() : '';
-    const trimmedMessage = typeof message === 'string' ? message.trim() : '';
-
-    if (!trimmedName || trimmedName.length > 100) {
-      console.warn('[CONTACT Validation Error] Invalid name provided');
-      return res.status(400).json({
-        success: false,
-        message: 'Please provide a valid name (maximum 100 characters).'
-      });
+  function recordSubmission(hash) {
+    if (recentSubmissions.size >= MAX_DUPLICATE_CACHE) {
+      const oldestKey = recentSubmissions.keys().next().value;
+      if (oldestKey) recentSubmissions.delete(oldestKey);
     }
+    recentSubmissions.set(hash, Date.now() + DUPLICATE_WINDOW_MS);
+  }
 
-    if (!trimmedEmail || !isValidEmail(trimmedEmail) || trimmedEmail.length > 255) {
-      console.warn('[CONTACT Validation Error] Invalid email provided');
-      return res.status(400).json({
-        success: false,
-        message: 'Please provide a valid email address.'
-      });
-    }
+  app.use(express.json({ limit: '16kb' }));
 
-    if (!trimmedMessage || trimmedMessage.length > 5000) {
-      console.warn('[CONTACT Validation Error] Invalid message provided');
-      return res.status(400).json({
-        success: false,
-        message: 'Please provide a message (maximum 5000 characters).'
-      });
-    }
+  const allowedOrigins = [
+    'http://127.0.0.1:5173',
+    'http://localhost:5173',
+    'http://127.0.0.1:5500',
+    'http://localhost:5500',
+    'http://127.0.0.1:5000',
+    'http://localhost:5000',
+    'http://127.0.0.1:3000',
+    'http://localhost:3000',
+  ];
 
-    console.log('[CONFIG] D360 API key loaded:', Boolean(process.env.D360_API_KEY));
-    console.log('[CONFIG] D360 URL:', process.env.D360_API_URL);
-    console.log('[CONFIG] WhatsApp recipient loaded:', Boolean(process.env.MY_WHATSAPP_NUMBER || process.env.D360_PHONE_NUMBER));
-    console.log('[CONTACT] Sending WhatsApp notification');
+  if (env.FRONTEND_URL) {
+    allowedOrigins.push(env.FRONTEND_URL.replace(/\/+$/, ''));
+  }
 
-    // Dispatch notification via 360dialog WhatsApp API
-    const result = await sendWhatsAppNotification({
-      name: trimmedName,
-      email: trimmedEmail,
-      message: trimmedMessage
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || origin === 'null') return callback(null, true);
+        if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+          return callback(null, true);
+        }
+        if (
+          origin.includes('localhost') ||
+          origin.includes('127.0.0.1') ||
+          origin.includes('.onrender.com') ||
+          origin.includes('.github.io') ||
+          origin.includes('.vercel.app') ||
+          origin.includes('.netlify.app')
+        ) {
+          return callback(null, true);
+        }
+        return callback(new Error('CORS policy rejection: Origin not allowed'));
+      },
+      methods: ['POST', 'GET', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    })
+  );
+
+  const contactRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      smsDelivered: false,
+      code: 'RATE_LIMITED',
+      message: 'Too many contact requests from this IP. Please try again later.',
+    },
+  });
+
+  app.get('/health', (req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'portfolio-backend',
+      smsConfigured: isTwilioConfigured(env),
     });
+  });
 
-    if (result.success) {
-      console.log('[CONTACT] 360dialog response status: 200 (Success)');
+  app.get('/api/health', (req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'portfolio-backend',
+      smsConfigured: isTwilioConfigured(env),
+    });
+  });
+
+  app.post('/api/contact', contactRateLimiter, async (req, res) => {
+    try {
+      const { name, email, subject: rawSubject, message: rawMessage, website } = req.body || {};
+
+      // Honeypot bot rejection
+      if (website && String(website).trim() !== '') {
+        return res.status(200).json({
+          success: true,
+          smsDelivered: false,
+          discarded: true,
+          message: 'Submission ignored.',
+        });
+      }
+
+      const cleanName = sanitizeSingleLine(name);
+      const cleanEmail = sanitizeSingleLine(email);
+      const { subject: cleanSubject, message: cleanMessage } = extractSubjectAndBody(
+        rawSubject,
+        rawMessage
+      );
+
+      if (!cleanName || cleanName.length > 100) {
+        return res.status(400).json({
+          success: false,
+          smsDelivered: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Please provide a valid name (maximum 100 characters).',
+        });
+      }
+
+      if (!cleanEmail || !isValidEmail(cleanEmail) || cleanEmail.length > 255) {
+        return res.status(400).json({
+          success: false,
+          smsDelivered: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Please provide a valid email address.',
+        });
+      }
+
+      if (!cleanSubject || cleanSubject.length > 150) {
+        return res.status(400).json({
+          success: false,
+          smsDelivered: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Please provide a valid enquiry subject (maximum 150 characters).',
+        });
+      }
+
+      if (!cleanMessage || cleanMessage.length > 4800) {
+        return res.status(400).json({
+          success: false,
+          smsDelivered: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Please provide a valid message (maximum 4800 characters).',
+        });
+      }
+
+      const submissionHash = buildSubmissionHash({
+        email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMessage,
+      });
+
+      if (isDuplicateSubmission(submissionHash)) {
+        return res.status(409).json({
+          success: false,
+          smsDelivered: false,
+          code: 'DUPLICATE_SUBMISSION',
+          message:
+            'This enquiry was already submitted moments ago. Please wait a minute before sending it again.',
+        });
+      }
+
+      const submittedAt = new Date().toISOString();
+      const smsResult = await smsSender(
+        {
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+          submittedAt,
+        },
+        { env }
+      );
+
+      if (!smsResult.success) {
+        const statusCode = smsResult.statusCode || 502;
+        return res.status(statusCode).json({
+          success: false,
+          smsDelivered: false,
+          code: smsResult.code || 'SMS_DELIVERY_FAILED',
+          message:
+            statusCode === 503
+              ? 'SMS notification service is currently unconfigured. Please email directly.'
+              : 'Unable to deliver SMS notification right now. Please try again later.',
+        });
+      }
+
+      recordSubmission(submissionHash);
+      console.log(`[CONTACT] SMS notification accepted (${smsResult.deliveryStatus || 'queued'})`);
+
       return res.status(200).json({
         success: true,
-        message: 'Message sent successfully.'
+        smsDelivered: true,
+        submittedAt,
+        message: 'Enquiry sent and SMS notification delivered successfully.',
       });
-    } else {
-      console.error('[CONTACT Error] 360dialog dispatch failed:', result.error);
+    } catch (err) {
+      console.error('[Unhandled Contact Error]', err.message);
       return res.status(500).json({
         success: false,
-        message: 'Unable to send your message. Please try again.'
+        smsDelivered: false,
+        code: 'INTERNAL_ERROR',
+        message: 'Unable to process your enquiry right now. Please try again later.',
       });
     }
-  } catch (err) {
-    console.error('[Unhandled Contact Error]', err);
-    return res.status(500).json({
-      success: false,
-      message: 'Unable to send your message. Please try again.'
-    });
-  }
-});
+  });
 
-// Start Server
-app.listen(PORT, "0.0.0.0", () => {
+  return app;
+}
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  checkEnvVariables();
+  const app = createApp();
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on port ${PORT}`);
-});
+  });
+}
+
+module.exports = {
+  createApp,
+  isValidEmail,
+  sanitizeMultiline,
+  sanitizeSingleLine,
+};

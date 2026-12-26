@@ -62,7 +62,7 @@ img {
 
 /* Accessible Keyboard Focus */
 :focus-visible {
-  outline: 2px solid var(--color-accent-supporting);
+  outline: 2px solid var(--color-ember);
   outline-offset: 3px;
 }
 
@@ -102,15 +102,19 @@ img {
 }
 
 .section-shell {
+  position: relative;
   padding: var(--section-pad-y) var(--section-pad-x);
+  overflow-x: clip;
 }
 
 .section-surface-primary {
-  background-color: var(--color-bg-primary);
+  background-color: rgba(9, 11, 16, 0.86);
 }
 
 .section-surface-secondary {
-  background-color: var(--color-bg-secondary);
+  background-color: rgba(23, 27, 36, 0.72);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .grid-2 {
@@ -152,12 +156,12 @@ img {
 }
 
 .section-label {
-  font-family: var(--font-heading);
+  font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-accent-supporting);
+  color: var(--color-ember);
   margin-bottom: var(--space-3);
   display: block;
 }

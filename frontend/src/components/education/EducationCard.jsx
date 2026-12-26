@@ -43,6 +43,21 @@ export default function EducationCard({ entry, index = 0 }) {
           )}
         </p>
 
+        <dl className="education-details-grid">
+          <div className="education-detail-item">
+            <dt>Start Year</dt>
+            <dd>{entry.startYear || '—'}</dd>
+          </div>
+          <div className="education-detail-item">
+            <dt>Expected Graduation</dt>
+            <dd>{entry.expectedGraduation}</dd>
+          </div>
+          <div className="education-detail-item">
+            <dt>{entry.metricLabel}</dt>
+            <dd className="education-detail-accent">{entry.metricValue}</dd>
+          </div>
+        </dl>
+
         {entry.coursework?.length > 0 && (
           <div className="education-coursework">
             <span className="coursework-label">Relevant Coursework</span>

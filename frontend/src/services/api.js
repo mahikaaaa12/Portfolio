@@ -20,26 +20,19 @@ export async function checkBackendHealth(signal) {
   const data = await response.json().catch(() => ({}));
   return {
     ok: response.ok && data.status === 'ok',
+    smsConfigured: Boolean(data.smsConfigured),
     status: response.status,
     data,
   };
 }
 
 /**
- * Sends a contact form submission to the Express backend (/api/contact).
- * Preserves the exact { name, email, message, website } payload expected by server.js
- * and formats an optional subject header inside message so the existing WhatsApp
- * notification service delivers it cleanly without altering backend code.
+ * Sends a contact form submission to the Express backend (/api/contact) and
+ * confirms that an SMS notification was actually accepted for delivery.
  */
 export async function submitContactForm({ name, email, subject = '', message, website = '' }) {
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  const trimmedSubject = String(subject || '').trim();
-  const trimmedMessage = String(message || '').trim();
-  const formattedMessage = trimmedSubject
-    ? `Subject: ${trimmedSubject}\n\n${trimmedMessage}`
-    : trimmedMessage;
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/contact`, {
@@ -51,20 +44,28 @@ export async function submitContactForm({ name, email, subject = '', message, we
       body: JSON.stringify({
         name: String(name || '').trim(),
         email: String(email || '').trim(),
-        message: formattedMessage,
+        subject: String(subject || '').trim(),
+        message: String(message || '').trim(),
         website: String(website || '').trim(),
       }),
     });
 
     const data = await response.json().catch(() => ({}));
 
-    if (!response.ok || !data.success) {
+    if (!response.ok || !data.success || data.smsDelivered !== true) {
       if (response.status === 429) {
         throw new Error(
           data.message || 'Too many requests right now. Please wait a few minutes and try again.'
         );
       }
-      throw new Error(data.message || 'Unable to send your message. Please try again.');
+      if (response.status === 409) {
+        throw new Error(
+          data.message || 'This enquiry was just sent. Please wait a moment before trying again.'
+        );
+      }
+      throw new Error(
+        data.message || 'Unable to deliver your notification right now. Please try again later.'
+      );
     }
 
     return data;

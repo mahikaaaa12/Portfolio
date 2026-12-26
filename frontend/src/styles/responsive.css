@@ -43,6 +43,13 @@
   .nav-links {
     gap: 16px;
   }
+  .cert-h-track {
+    gap: 44px;
+  }
+  .cert-h-card {
+    flex: 0 0 316px;
+    width: 316px;
+  }
   .bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -55,15 +62,70 @@
     grid-column: span 2;
   }
 
+  .zanpakuto-zigzag-formation {
+    row-gap: var(--space-5);
+    column-gap: var(--space-4);
+  }
+  .zanpakuto-slot--upper-left {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+  }
+  .zanpakuto-slot--upper-right {
+    grid-column: 5 / span 8;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .zanpakuto-slot--centre-left {
+    grid-column: 1 / span 8;
+    grid-row: 3;
+    margin-top: 0;
+  }
+  .zanpakuto-slot--centre-right {
+    grid-column: 5 / span 8;
+    grid-row: 4;
+    margin-top: 0;
+  }
+  .zanpakuto-slot--lower-centre {
+    grid-column: 2 / span 10;
+    grid-row: 5;
+    margin-top: var(--space-2);
+  }
+  .zanpakuto-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .skills-structured-grid,
+  .skills-category-formation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills-category-box--top-row,
+  .skills-category-box--bottom-row {
+    grid-column: auto;
+  }
+  .zero-gravity-stage {
+    min-height: 440px;
+  }
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .about-layout {
+  .about-layout,
+  .about-editorial-layout {
     grid-template-columns: 1fr;
-    gap: var(--space-10);
+    gap: var(--space-8);
+  }
+  .about-portrait-col {
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .about-portrait-frame {
+    padding: var(--space-5);
+  }
+  .about-editorial-card {
+    margin-left: 0;
+    padding: var(--space-6);
   }
   .contact-grid {
     grid-template-columns: 1fr;
@@ -83,10 +145,6 @@
   }
   .architecture-connector {
     transform: rotate(90deg);
-  }
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
   }
 }
 
@@ -144,6 +202,16 @@
     padding: 108px var(--section-pad-x) var(--space-14);
     min-height: auto;
   }
+  .hero-explosion-backdrop {
+    width: 100%;
+    opacity: 0.9;
+  }
+  .hero-visual-stage {
+    min-height: 210px;
+  }
+  .nav-brand-text {
+    display: none;
+  }
   .hero-content {
     grid-template-columns: 1fr;
     gap: var(--space-8);
@@ -179,19 +247,38 @@
     align-self: center;
   }
 
+  .about-portrait-col {
+    max-width: 340px;
+  }
+  .about-editorial-card {
+    margin-left: 0;
+    padding: var(--space-5);
+  }
   .grid-4,
   .grid-3,
   .grid-2,
   .skills-categories-grid,
+  .skills-structured-grid,
+  .skills-category-formation-grid,
   .about-facts-strip {
     grid-template-columns: 1fr;
+  }
+  .skills-gravity-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .skills-gravity-btn {
+    width: 100%;
+  }
+  .zero-gravity-stage {
+    min-height: auto;
+    padding: var(--space-5) var(--space-4);
   }
   .skill-category-panel--wide {
     grid-column: auto;
   }
 
-  .achieve-grid,
-  .profiles-grid {
+  .achieve-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -228,6 +315,81 @@
   .nav-links {
     gap: 16px;
   }
+  .zanpakuto-zigzag-formation {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-6);
+  }
+  .zanpakuto-slot--upper-left,
+  .zanpakuto-slot--upper-right,
+  .zanpakuto-slot--centre-left,
+  .zanpakuto-slot--centre-right,
+  .zanpakuto-slot--lower-centre {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 0;
+    max-width: 100%;
+  }
+  .zanpakuto-slot--align-left {
+    padding-right: 18px;
+  }
+  .zanpakuto-slot--align-right {
+    padding-left: 18px;
+  }
+  .zanpakuto-caption {
+    padding-inline: var(--space-1);
+    flex-wrap: wrap;
+  }
+  .zanpakuto-caption--right {
+    flex-direction: row;
+  }
+  .zanpakuto-caption--center {
+    justify-content: space-between;
+  }
+  .zanpakuto-detail-panel {
+    padding: var(--space-5);
+  }
+  .zanpakuto-detail-features {
+    grid-template-columns: 1fr;
+  }
+  .smoke-reveal-hud {
+    top: var(--space-4);
+    width: calc(100% - 32px);
+  }
+  .certifications.section-shell {
+    min-height: auto;
+    padding: var(--section-pad-y) 0;
+    display: block;
+  }
+  .cert-h-header-row {
+    padding-inline: var(--section-pad-x);
+    margin-bottom: var(--space-4);
+  }
+  .cert-h-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-top: 8px;
+    padding-bottom: 14px;
+  }
+  .cert-h-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .cert-h-track {
+    gap: 32px;
+    padding-top: 54px;
+    padding-left: var(--section-pad-x);
+    padding-right: var(--section-pad-x);
+  }
+  .cert-h-card {
+    flex: 0 0 284px;
+    width: 284px;
+    scroll-snap-align: center;
+  }
+  .cert-h-footer-controls {
+    padding-inline: var(--section-pad-x);
+  }
   .bento-grid {
     grid-template-columns: 1fr;
   }
@@ -247,6 +409,10 @@
   }
   .timeline-card {
     padding: var(--space-5);
+  }
+  .education-details-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
   }
   .project-detail-page {
     padding: 112px var(--section-pad-x) var(--space-16);
@@ -269,22 +435,10 @@
   .contact-form-card {
     padding: var(--space-5);
   }
-  .site-footer {
-    padding: var(--space-10) var(--section-pad-x) var(--space-7);
-  }
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
-  }
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 480px) {
-  .achieve-grid,
-  .profiles-grid {
+  .achieve-grid {
     grid-template-columns: 1fr;
   }
   .hero-float-cluster {
@@ -326,5 +480,46 @@
   }
   .cap-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ── Antigravity Effects Responsive & Static Fallbacks ── */
+@media (max-width: 1320px) {
+  .ice-flower-progress {
+    right: 10px;
+    width: 78px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ice-flower-progress {
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    padding: 6px 2px;
+    opacity: 0.78;
+  }
+
+  .ice-flower-triad {
+    gap: 14px;
+  }
+
+  .ice-flower-node--slot-0,
+  .ice-flower-node--slot-1,
+  .ice-flower-node--slot-2 {
+    transform: none;
+  }
+
+  .contact-divine-stage {
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+  }
+  .divine-dogs-stage {
+    min-height: 124px;
+  }
+  .divine-dogs-canvas {
+    height: 124px;
   }
 }

@@ -24,11 +24,11 @@ export const projects = [
     categoryLabel: 'AI / Security · Full Stack',
     description:
       'An AI-powered digital trust and security platform designed to analyze documents, images, websites, text authenticity, and transaction risks.',
-    thumbnail: '/assets/images/Trustgraph.webp',
+    thumbnail: '/assets/images/trustgraph-preview.jpg',
     screenshots: [
       {
-        src: '/assets/images/Trustgraph.webp',
-        alt: 'TrustGraph digital trust and security analysis interface',
+        src: '/assets/images/trustgraph-preview.jpg',
+        alt: 'TrustGraph digital forensics and risk intelligence landing page preview',
       },
     ],
     iconName: 'shield',
@@ -140,11 +140,11 @@ export const projects = [
     categoryLabel: 'AI / Machine Learning · Healthcare',
     description:
       'An AI-based web application for predicting and analyzing Emergency Room patient flow to support patient management and resource planning.',
-    thumbnail: '/assets/images/erflow.webp',
+    thumbnail: '/assets/images/erflow-preview.jpg',
     screenshots: [
       {
-        src: '/assets/images/erflow.webp',
-        alt: 'ERFlow Emergency Room patient flow prediction dashboard',
+        src: '/assets/images/erflow-preview.jpg',
+        alt: 'ERFlow emergency intelligence platform landing page and dashboard preview',
       },
     ],
     iconName: 'hospital',
@@ -810,3 +810,127 @@ export function getAllTechnologies() {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([tech]) => tech);
 }
+
+
+export const PROJECTS_REVEAL_CONFIG = {
+  revealDurationMs: 5000,
+  dissipateDurationMs: 1400,
+};
+
+export const ZANPAKUTO_STATES = {
+  SMOKE_VISIBLE: 'SMOKE_VISIBLE',
+  SMOKE_DISSIPATING: 'SMOKE_DISSIPATING',
+  SHEATHES_REVEALED: 'SHEATHES_REVEALED',
+  WAITING_TO_UNSHEATHE: 'WAITING_TO_UNSHEATHE',
+  UNSHEATHING: 'UNSHEATHING',
+  ALL_SWORDS_REVEALED: 'ALL_SWORDS_REVEALED',
+  PROJECT_DETAILS_OPEN: 'PROJECT_DETAILS_OPEN',
+};
+
+export const ZANPAKUTO_SEQUENCE_CONFIG = {
+  initialPauseMs: 2000,
+  unsheatheIntervalMs: 2000,
+  unsheatheDurationMs: 950,
+};
+
+function buildShowcaseFromExisting(slug, overrides) {
+  const match = getProjectBySlug(slug);
+  if (!match) return overrides;
+  return {
+    id: overrides.id,
+    number: overrides.number,
+    slug: match.slug,
+    title: match.title,
+    tagline: overrides.tagline,
+    description: match.description,
+    problemStatement: match.problemStatement,
+    features: match.features,
+    technologies: match.technologies,
+    screenshot: match.screenshots?.[0]?.src || match.thumbnail || null,
+    screenshotAlt:
+      match.screenshots?.[0]?.alt || `${match.title} landing page screenshot`,
+    githubUrl: match.githubUrl || null,
+    liveUrl: match.liveUrl || null,
+    isPlaceholder: false,
+    slot: overrides.slot,
+    align: overrides.align,
+    swordTheme: overrides.swordTheme,
+    accentColor: overrides.accentColor,
+    glowColor: overrides.glowColor,
+  };
+}
+
+export const zanpakutoShowcaseProjects = [
+  buildShowcaseFromExisting('erflow', {
+    id: 'zanpakuto-01-erflow',
+    number: '01',
+    tagline: 'Emergency Room Patient Flow Prediction',
+    slot: 'upper-left',
+    align: 'left',
+    swordTheme: 'erflow-ice',
+    accentColor: '#8EDFFF',
+    glowColor: 'rgba(142, 223, 255, 0.34)',
+  }),
+  buildShowcaseFromExisting('trustgraph', {
+    id: 'zanpakuto-02-trustgraph',
+    number: '02',
+    tagline: 'AI-Powered Digital Trust & Security Platform',
+    slot: 'upper-right',
+    align: 'right',
+    swordTheme: 'trustgraph-obsidian',
+    accentColor: '#CBD5E1',
+    glowColor: 'rgba(203, 213, 225, 0.28)',
+  }),
+  buildShowcaseFromExisting('vogue-vista', {
+    id: 'zanpakuto-03-vogue-vista',
+    number: '03',
+    tagline: 'AI Fashion Styling & Color Palette Platform',
+    slot: 'centre-left',
+    align: 'left',
+    swordTheme: 'vogue-azure',
+    accentColor: '#38BDF8',
+    glowColor: 'rgba(56, 189, 248, 0.34)',
+  }),
+  {
+    id: 'zanpakuto-04-datapulse',
+    number: '04',
+    slug: null,
+    title: 'DataPulse',
+    tagline: 'Big Data Analytics and Machine Learning Platform',
+    description:
+      '[Placeholder: Add concise overview of DataPulse big data analytics and machine learning workflows.]',
+    problemStatement:
+      '[Placeholder: Add the core data volume, pipeline latency, or analytical problem DataPulse addresses.]',
+    features: [
+      '[Placeholder: Feature 1 — e.g. Distributed data ingestion]',
+      '[Placeholder: Feature 2 — e.g. Automated ML analytics]',
+      '[Placeholder: Feature 3 — e.g. Interactive telemetry views]',
+    ],
+    technologies: [
+      '[Placeholder: Core Language]',
+      '[Placeholder: ML / Data Framework]',
+      '[Placeholder: Pipeline / Storage]',
+    ],
+    screenshot: '/assets/images/datapulse-preview.jpg',
+    screenshotAlt:
+      'DataPulse intelligent data quality and pipeline observability landing page preview',
+    githubUrl: null,
+    liveUrl: null,
+    isPlaceholder: true,
+    slot: 'centre-right',
+    align: 'right',
+    swordTheme: 'datapulse-amethyst',
+    accentColor: '#C4B5FD',
+    glowColor: 'rgba(167, 139, 250, 0.36)',
+  },
+  buildShowcaseFromExisting('agrovision-ai', {
+    id: 'zanpakuto-05-agrovision',
+    number: '05',
+    tagline: 'Smart Agriculture & Crop Disease Detection',
+    slot: 'lower-centre',
+    align: 'center',
+    swordTheme: 'agrovision-gold',
+    accentColor: '#F472B6',
+    glowColor: 'rgba(244, 114, 182, 0.3)',
+  }),
+];

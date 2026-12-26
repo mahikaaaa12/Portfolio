@@ -16,6 +16,7 @@ import { brandInfo, socialProfilesList } from '../data/socials';
 import { trackEvent } from '../services/analytics';
 import { checkBackendHealth, submitContactForm } from '../services/api';
 import Button from '../components/Button';
+import { DivineDogs } from '../components/effects';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import SocialLinks from '../components/SocialLinks';
@@ -135,7 +136,7 @@ export default function Contact() {
     setStatus({ loading: true, type: '', message: '' });
 
     try {
-      await submitContactForm({
+      const response = await submitContactForm({
         name: formData.name,
         email: formData.email,
         subject: formData.subject,
@@ -143,11 +144,17 @@ export default function Contact() {
         website: formData.website,
       });
 
+      if (!response?.smsDelivered) {
+        throw new Error(
+          'Notification could not be delivered to the owner right now. Please try again later.'
+        );
+      }
+
       setFormData(INITIAL_FORM);
       setStatus({
         loading: false,
         type: 'success',
-        message: "Message sent successfully! I'll get back to you soon.",
+        message: "Enquiry sent and SMS notification delivered! I'll get back to you soon.",
       });
       trackEvent('contact_form_submit', { status: 'success' });
     } catch (err) {
@@ -171,7 +178,7 @@ export default function Contact() {
 
   return (
     <section
-      className="contact section-shell section-surface-secondary"
+      className="contact contact-section-with-dogs section-shell section-surface-secondary"
       id="contact"
     >
       <SectionHeading label="Get In Touch" title="CONTACT" />
@@ -183,15 +190,39 @@ export default function Contact() {
             {brandInfo.availability}
           </span>
 
-          <h3>Let&apos;s build something great together</h3>
+          <h3>Let&apos;s Build Something Meaningful.</h3>
           <p>
             I&apos;m actively looking for{' '}
             <strong className="text-accent">
               SDE internships, AI/ML research roles, and hackathon collaborations
             </strong>
-            . If you have an exciting opportunity or project, I&apos;d love to hear from
-            you.
+            . If you have an exciting opportunity or project in mind, I&apos;d love to
+            collaborate.
           </p>
+
+          <div className="contact-primary-actions">
+            <Button
+              variant="primary"
+              href={brandInfo.email}
+              onClick={() =>
+                trackEvent('social_profile_click', {
+                  platform: 'email',
+                  location: 'contact_primary',
+                })
+              }
+            >
+              <Mail size={16} aria-hidden="true" />
+              Email Me
+            </Button>
+
+            <SocialLinks
+              ids={['github', 'linkedin']}
+              includeEmail={false}
+              showLabels
+              location="contact"
+              className="contact-quick-socials"
+            />
+          </div>
 
           <div className="contact-links">
             {socialProfilesList
@@ -227,7 +258,7 @@ export default function Contact() {
 
           <div className="contact-cta-row">
             <Button
-              variant="primary"
+              variant="secondary"
               href={brandInfo.resumePath}
               download={brandInfo.resumeFilename}
               className="btn-resume-cta"
@@ -236,7 +267,6 @@ export default function Contact() {
               <Download size={16} aria-hidden="true" />
               Download Resume
             </Button>
-            <SocialLinks includeEmail={false} location="contact" />
           </div>
 
           <div className="ui-badge backend-status-pill" aria-live="polite">
@@ -392,6 +422,10 @@ export default function Contact() {
             )}
           </form>
         </Reveal>
+      </div>
+
+      <div className="contact-divine-stage container">
+        <DivineDogs />
       </div>
     </section>
   );

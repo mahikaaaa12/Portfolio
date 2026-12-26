@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUp, FolderOpen, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import {
@@ -13,6 +13,7 @@ import CursorTrail from '../components/CursorTrail';
 import ProjectCard from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import SeoHead from '../components/SeoHead';
+import { SmokeTransition, useScrollManager } from '../components/effects';
 import { getSiteOrigin } from '../utils/site';
 
 export default function Projects() {
@@ -21,7 +22,7 @@ export default function Projects() {
   const [showAllTech, setShowAllTech] = useState(false);
   const [sortBy, setSortBy] = useState('featured');
   const [searchTerm, setSearchTerm] = useState('');
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const { showBackToTop } = useScrollManager();
   const reducedMotion = useReducedMotionPref();
 
   const allTechnologies = useMemo(() => getAllTechnologies(), []);
@@ -44,15 +45,6 @@ export default function Projects() {
       description:
         'A curated showcase of AI/ML systems, full-stack web applications, data-driven platforms, and frontend engineering builds by Mahika Mangaonkar.',
     };
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const hasActiveFilters =
@@ -168,6 +160,7 @@ export default function Projects() {
       />
 
       <header className="page-header">
+        <SmokeTransition />
         <Reveal as="p" className="label">
           Portfolio Archive
         </Reveal>

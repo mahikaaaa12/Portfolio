@@ -1,44 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useScrollManager } from './useScrollManager';
 
+/**
+ * Reads coordinated active section and scroll threshold from the central ScrollManager
+ * so navigation never attaches competing scroll listeners.
+ */
 export function useActiveSection(sectionIds = [], enabled = true) {
-  const [activeSection, setActiveSection] = useState('');
-  const [isScrolled, setIsScrolled] = useState(false);
+  const { activeSection, isScrolled } = useScrollManager();
 
-  useEffect(() => {
-    let rafId = 0;
+  if (!enabled || sectionIds.length === 0) {
+    return { activeSection: '', isScrolled };
+  }
 
-    const update = () => {
-      rafId = 0;
-      const y = window.scrollY;
-      setIsScrolled(y > 60);
-
-      if (!enabled || sectionIds.length === 0) {
-        return;
-      }
-
-      let current = '';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && y >= el.offsetTop - 120) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
-    };
-
-    const handleScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [enabled, sectionIds]);
-
-  return { activeSection, isScrolled };
+  return {
+    activeSection: sectionIds.includes(activeSection) ? activeSection : '',
+    isScrolled,
+  };
 }

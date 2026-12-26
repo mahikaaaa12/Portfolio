@@ -70,6 +70,7 @@ jobs:
       - name: Syntax check backend modules
         run: |
           node --check server.js
+          node --check sms.js
           node --check whatsapp.js
 
       - name: Run backend tests

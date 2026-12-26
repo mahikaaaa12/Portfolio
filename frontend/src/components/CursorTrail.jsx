@@ -1,12 +1,20 @@
 import { useEffect, useRef } from 'react';
+import { useMobileViewport } from '../hooks/useMobileViewport';
 import { useReducedMotionPref } from '../hooks/useReducedMotion';
 
 export default function CursorTrail() {
   const canvasRef = useRef(null);
   const reducedMotion = useReducedMotionPref();
+  const isMobile = useMobileViewport();
+
+  const isEnabled = !reducedMotion && !isMobile;
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    if (!isEnabled) return undefined;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      return undefined;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
@@ -15,16 +23,16 @@ export default function CursorTrail() {
 
     const rootStyles = window.getComputedStyle(document.documentElement);
     const accentRgb =
-      rootStyles.getPropertyValue('--color-accent-primary-rgb').trim() || '139, 92, 246';
+      rootStyles.getPropertyValue('--color-accent-primary-rgb').trim() || '255, 135, 61';
     const accentHex =
-      rootStyles.getPropertyValue('--color-accent-primary').trim() || '#8B5CF6';
+      rootStyles.getPropertyValue('--color-accent-primary').trim() || '#FF873D';
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
 
     const particles = [];
     let mx = -200;
@@ -40,22 +48,27 @@ export default function CursorTrail() {
     const createParticle = (x, y) => ({
       x,
       y,
-      size: Math.random() * 4 + 1,
-      alpha: 0.65,
-      vx: (Math.random() - 0.5) * 1.5,
-      vy: (Math.random() - 0.5) * 1.5,
+      size: Math.random() * 3.5 + 1,
+      alpha: 0.6,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.4,
     });
 
     const loop = () => {
+      if (document.visibilityState === 'hidden') {
+        rafId = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (mx > 0) {
+      if (mx > 0 && particles.length < 48) {
         particles.push(createParticle(mx, my));
       }
       for (let i = particles.length - 1; i >= 0; i -= 1) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.alpha -= 0.025;
+        p.alpha -= 0.028;
         p.size *= 0.96;
 
         ctx.save();
@@ -75,16 +88,27 @@ export default function CursorTrail() {
       rafId = window.requestAnimationFrame(loop);
     };
 
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && !rafId) {
+        rafId = window.requestAnimationFrame(loop);
+      } else if (document.visibilityState === 'hidden' && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
     rafId = window.requestAnimationFrame(loop);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resizeCanvas);
       document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [reducedMotion]);
+  }, [isEnabled]);
 
-  if (reducedMotion) return null;
+  if (!isEnabled) return null;
 
   return <canvas id="cursorCanvas" ref={canvasRef} aria-hidden="true" />;
 }

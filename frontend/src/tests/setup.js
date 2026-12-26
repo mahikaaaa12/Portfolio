@@ -32,13 +32,20 @@ if (typeof window !== 'undefined') {
   window.scrollTo = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
 
-  // Minimal canvas 2D stub for CursorTrail in jsdom
+  // Minimal canvas 2D stub for canvas effects in jsdom
   HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
     clearRect: vi.fn(),
+    fillRect: vi.fn(),
+    setTransform: vi.fn(),
     save: vi.fn(),
     restore: vi.fn(),
     beginPath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
     arc: vi.fn(),
     fill: vi.fn(),
+    stroke: vi.fn(),
+    createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+    createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
   }));
 }

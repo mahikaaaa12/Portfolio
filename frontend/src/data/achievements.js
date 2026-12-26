@@ -31,9 +31,9 @@ export const achievementStats = [
 
 export const ACHIEVEMENT_CATEGORIES = [
   { id: 'all', label: 'All' },
-  { id: 'hackathon', label: 'Hackathons' },
-  { id: 'coding', label: 'Coding Milestones' },
-  { id: 'award', label: 'Academic & Awards' },
+  { id: 'hackathon', label: 'Hackathons & Competitions' },
+  { id: 'coding', label: 'Coding & Technical' },
+  { id: 'award', label: 'Academic' },
 ];
 
 export const honors = [
@@ -135,4 +135,4 @@ export const honors = [
   },
 ];
 
-export { codingProfiles, socialLinks } from './socials';
+export { socialLinks } from './socials';

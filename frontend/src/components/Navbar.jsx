@@ -12,19 +12,18 @@ const HOME_SECTION_IDS = [
   'skills',
   'projects',
   'education',
-  'experience',
   'achievements',
   'certifications',
   'contact',
 ];
 
 const HOME_NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Achievements' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'certifications', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -73,27 +72,15 @@ export default function Navbar() {
     }
   };
 
-  const handleHireClick = () => {
-    closeMenu();
-    if (isHome) {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/#contact');
-    }
-  };
-
   const navItems = isProjectsSection ? PROJECTS_NAV_ITEMS : HOME_NAV_ITEMS;
 
   return (
     <nav id="navbar" className={isScrolled ? 'scrolled' : ''} aria-label="Main navigation">
       <Link to="/" className="nav-logo" aria-label="Mahika Mangaonkar Home">
-        <img
-          src="/assets/images/logo.webp"
-          alt="Mahika Mangaonkar Logo"
-          width="57"
-          height="90"
-          decoding="async"
-        />
+        <span className="nav-monogram" aria-hidden="true">
+          MM
+        </span>
+        <span className="nav-brand-text">{brandInfo.name}</span>
       </Link>
 
       <div className={`nav-links ${menuOpen ? 'open' : ''}`} id="navLinks">
@@ -125,79 +112,42 @@ export default function Navbar() {
         })}
 
         <div className="nav-mobile-actions">
-          {isProjectsSection ? (
-            <>
-              <Button
-                variant="resume"
-                href={brandInfo.resumePath}
-                download={brandInfo.resumeFilename}
-                onClick={() => {
-                  closeMenu();
-                  trackEvent('resume_download', { location: 'navbar' });
-                }}
-              >
-                <Download size={14} aria-hidden="true" />
-                Resume
-              </Button>
-              <Button variant="back" to="/" onClick={closeMenu}>
-                <ArrowLeft size={15} aria-hidden="true" />
-                Back to Portfolio
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="resume"
-                href={brandInfo.resumePath}
-                download={brandInfo.resumeFilename}
-                onClick={() => {
-                  closeMenu();
-                  trackEvent('resume_download', { location: 'navbar' });
-                }}
-              >
-                <Download size={14} aria-hidden="true" />
-                Resume
-              </Button>
-              <Button variant="contact" onClick={handleHireClick}>
-                Hire Me
-              </Button>
-            </>
+          <Button
+            variant="resume"
+            href={brandInfo.resumePath}
+            download={brandInfo.resumeFilename}
+            onClick={() => {
+              closeMenu();
+              trackEvent('resume_download', { location: 'navbar' });
+            }}
+          >
+            <Download size={14} aria-hidden="true" />
+            Download Resume
+          </Button>
+          {isProjectsSection && (
+            <Button variant="back" to="/" onClick={closeMenu}>
+              <ArrowLeft size={15} aria-hidden="true" />
+              Back to Portfolio
+            </Button>
           )}
         </div>
       </div>
 
       <div className="nav-cta">
-        {isProjectsSection ? (
-          <>
-            <Button
-              variant="resume"
-              href={brandInfo.resumePath}
-              download={brandInfo.resumeFilename}
-              onClick={() => trackEvent('resume_download', { location: 'navbar' })}
-            >
-              <Download size={14} aria-hidden="true" />
-              Resume
-            </Button>
-            <Button variant="back" to="/">
-              <ArrowLeft size={15} aria-hidden="true" />
-              Back to Portfolio
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button
-              variant="resume"
-              href={brandInfo.resumePath}
-              download={brandInfo.resumeFilename}
-              onClick={() => trackEvent('resume_download', { location: 'navbar' })}
-            >
-              <Download size={14} aria-hidden="true" />
-              Resume
-            </Button>
-            <Button variant="contact" onClick={handleHireClick}>
-              Hire Me
-            </Button>
-          </>
+        <Button
+          variant="resume"
+          href={brandInfo.resumePath}
+          download={brandInfo.resumeFilename}
+          onClick={() => trackEvent('resume_download', { location: 'navbar' })}
+        >
+          <Download size={14} aria-hidden="true" />
+          Download Resume
+        </Button>
+        {isProjectsSection && (
+          <Button variant="back" to="/">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Back to Portfolio
+          </Button>
         )}
       </div>
 

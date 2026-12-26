@@ -62,34 +62,3 @@ export const socialProfilesList = [
     external: false,
   },
 ];
-
-export const codingProfiles = [
-  {
-    id: 'github',
-    name: 'GitHub',
-    subtitle: '20+ repositories',
-    url: socialLinks.github,
-    iconType: 'github',
-  },
-  {
-    id: 'leetcode',
-    name: 'LeetCode',
-    subtitle: '400+ problems solved',
-    url: socialLinks.leetcode,
-    iconType: 'leetcode',
-  },
-  {
-    id: 'hackerrank',
-    name: 'HackerRank',
-    subtitle: '5★ in Python',
-    url: 'https://www.hackerrank.com/',
-    iconType: 'hackerrank',
-  },
-  {
-    id: 'codechef',
-    name: 'CodeChef',
-    subtitle: 'Competitive Rating',
-    url: 'https://www.codechef.com/',
-    iconType: 'codechef',
-  },
-];
