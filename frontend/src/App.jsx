@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import {
@@ -30,23 +31,25 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <ScrollManager>
-          <BackgroundEffects />
-          <IceFlowerProgress />
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <ScrollToTop />
-          <Navbar />
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/:slug" element={<ProjectDetails />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </ScrollManager>
+        <ErrorBoundary>
+          <ScrollManager>
+            <BackgroundEffects />
+            <IceFlowerProgress />
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <ScrollToTop />
+            <Navbar />
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/projects/:slug" element={<ProjectDetails />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </ScrollManager>
+        </ErrorBoundary>
       </BrowserRouter>
     </MotionConfig>
   );

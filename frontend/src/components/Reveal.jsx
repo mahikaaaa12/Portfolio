@@ -9,8 +9,10 @@ export default function Reveal({
   as = 'div',
 }) {
   const reducedMotion = useReducedMotionPref();
+  const canObserve =
+    typeof window === 'undefined' || typeof window.IntersectionObserver === 'function';
 
-  if (reducedMotion) {
+  if (reducedMotion || !canObserve) {
     const Tag = as;
     return <Tag className={className}>{children}</Tag>;
   }

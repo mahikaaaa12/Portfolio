@@ -108,7 +108,10 @@ function createApp({ smsSender = sendSmsNotification, env = process.env } = {}) 
   ];
 
   if (env.FRONTEND_URL) {
-    allowedOrigins.push(env.FRONTEND_URL.replace(/\/+$/, ''));
+    env.FRONTEND_URL.split(',')
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+      .forEach((origin) => allowedOrigins.push(origin));
   }
 
   app.use(

@@ -17,8 +17,12 @@ export function useMobileViewport() {
     const mediaQuery = window.matchMedia(MOBILE_QUERY);
     const onChange = (event) => setIsMobile(event.matches);
 
-    mediaQuery.addEventListener('change', onChange);
-    return () => mediaQuery.removeEventListener('change', onChange);
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', onChange);
+      return () => mediaQuery.removeEventListener('change', onChange);
+    }
+    mediaQuery.addListener(onChange);
+    return () => mediaQuery.removeListener(onChange);
   }, []);
 
   return isMobile;

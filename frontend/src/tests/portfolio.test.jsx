@@ -1203,3 +1203,29 @@ describe('Toshiro Bankai Ice Flowers — bidirectional 6-transition validation',
     window.IntersectionObserver = OriginalIO;
   });
 });
+
+describe('Production ErrorBoundary resilience', () => {
+  it('renders recovery UI instead of a blank screen when a child throws during render', async () => {
+    const { default: ErrorBoundary } = await import('../components/ErrorBoundary');
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    function BrokenChild() {
+      throw new Error('Simulated production chunk failure');
+    }
+
+    try {
+      render(
+        <ErrorBoundary>
+          <BrokenChild />
+        </ErrorBoundary>
+      );
+
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /unable to render this view cleanly/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /reload portfolio/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
+});

@@ -4734,3 +4734,38 @@
   opacity: 0;
   pointer-events: none;
 }
+
+.error-boundary-fallback {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--color-bg-obsidian);
+  color: var(--color-text-primary);
+}
+
+.error-boundary-card {
+  max-width: 520px;
+  width: 100%;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 135, 61, 0.28);
+  background: rgba(23, 27, 36, 0.94);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.error-boundary-card p {
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+.error-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

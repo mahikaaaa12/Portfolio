@@ -45,8 +45,10 @@ function seoMetaAndFilesPlugin(siteUrl, gscToken) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const basePath = (env.VITE_BASE_PATH || '/').trim() || '/';
 
   return {
+    base: basePath,
     plugins: [
       react(),
       seoMetaAndFilesPlugin(env.VITE_SITE_URL, env.VITE_GSC_VERIFICATION),

@@ -2,7 +2,8 @@ const DEFAULT_API_URL = import.meta.env.DEV
   ? 'http://localhost:5000'
   : 'https://portfolio-api-aquz.onrender.com';
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+const API_BASE_URL = (configuredApiUrl || DEFAULT_API_URL).replace(/\/+$/, '');
 const REQUEST_TIMEOUT_MS = 15000;
 
 export function getApiBaseUrl() {
