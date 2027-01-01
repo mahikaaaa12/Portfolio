@@ -2,6 +2,7 @@ import { memo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
   Box,
@@ -25,6 +26,7 @@ import { useReducedMotionPref } from '../hooks/useReducedMotion';
 import { trackEvent } from '../services/analytics';
 
 const PROJECT_ICONS = {
+  activity: Activity,
   shield: Shield,
   hospital: Hospital,
   shirt: Shirt,

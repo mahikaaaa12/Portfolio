@@ -154,7 +154,7 @@ export default function Projects() {
     <>
       <SeoHead
         title="All Projects | Mahika Mangaonkar"
-        description="Explore all 12 AI/ML, data engineering, full-stack, and frontend engineering projects built by Mahika Mangaonkar."
+        description={`Explore all ${projects.length} AI/ML, data engineering, full-stack, and frontend engineering projects built by Mahika Mangaonkar.`}
         path="/projects"
         structuredData={structuredData}
       />

@@ -786,6 +786,143 @@ export const projects = [
     projectDate: null,
     recencyRank: 12,
   },
+  {
+    id: 13,
+    slug: 'datapulse',
+    aliases: [],
+    title: 'DataPulse',
+    subtitle: 'Intelligent Data Quality & Pipeline Observability Platform',
+    category: 'fullstack',
+    categoryLabel: 'Data Engineering · Full Stack · ML',
+    description:
+      'DataPulse is an intelligent data quality and pipeline observability platform that helps users ingest, profile, validate, and monitor datasets from multiple sources. It provides data quality scoring, identifies anomalies, monitors pipeline executions, and presents actionable insights through a centralized dashboard.',
+    thumbnail: '/assets/images/datapulse-preview.jpg',
+    screenshots: [
+      {
+        src: '/assets/images/datapulse-preview.jpg',
+        alt: 'DataPulse intelligent data quality and pipeline observability landing page preview',
+      },
+    ],
+    iconName: 'activity',
+    technologies: [
+      'React.js',
+      'Vite',
+      'Tailwind CSS',
+      'Recharts',
+      'Axios',
+      'Java 21',
+      'Spring Boot',
+      'Maven',
+      'Spring Data JPA',
+      'REST APIs',
+      'Apache Kafka',
+      'Apache Spark',
+      'PySpark',
+      'Pandas',
+      'Parquet',
+      'Python',
+      'FastAPI',
+      'Scikit-learn',
+      'NumPy',
+      'Isolation Forest',
+      'PostgreSQL',
+      'Flyway',
+      'Docker',
+      'Docker Compose',
+      'Render',
+    ],
+    features: [
+      'Dataset Management: Manage datasets from CSV, JSON, and PostgreSQL sources',
+      'Data Ingestion: Upload and process datasets through a centralized ingestion workflow',
+      'Data Profiling: Analyze column types, null values, uniqueness, and statistical distributions',
+      'Data Quality Validation: Evaluate datasets using configurable quality rules and generate quality scores',
+      'ML Anomaly Detection: Identify unusual patterns and potentially anomalous records using machine learning',
+      'Drift Analysis: Monitor changes in dataset characteristics and distributions',
+      'Pipeline Monitoring: Track pipeline executions, statuses, and processing history',
+      'Analytics Dashboard: View data quality metrics, pipeline information, anomalies, and alerts in one interface',
+    ],
+    problemStatement:
+      'Data teams often struggle with inconsistent datasets, undetected data quality issues, limited pipeline visibility, and time-consuming manual validation. DataPulse brings data profiling, quality validation, anomaly detection, and pipeline monitoring together in one platform.',
+    motivation:
+      'Designed to unify fragmented data profiling, rule validation, anomaly detection, and pipeline monitoring workflows inside one centralized observability platform.',
+    solutionSummary:
+      'Combines a React and Recharts analytics dashboard with a modular Java 21 / Spring Boot REST backend, Kafka asynchronous pipeline events, Spark/PySpark/Pandas Parquet snapshot processing, and an independent Python FastAPI ML service.',
+    techChoices: [
+      {
+        name: 'React.js, Vite, Tailwind CSS, Recharts & Axios',
+        reason: 'Builds the centralized analytics dashboard for dataset management, quality scores, anomalies, alerts, and pipeline telemetry over REST APIs.',
+      },
+      {
+        name: 'Java 21, Spring Boot, Maven & Spring Data JPA',
+        reason: 'Provides a modular backend architecture orchestrating multi-source ingestion workflows, configurable quality scoring rules, and metadata persistence.',
+      },
+      {
+        name: 'Apache Kafka, Apache Spark, PySpark, Pandas & Parquet',
+        reason: 'Supports asynchronous pipeline event processing alongside structured dataset profiling and Parquet-based dataset snapshot storage.',
+      },
+      {
+        name: 'Python, FastAPI, Scikit-learn, NumPy & Isolation Forest',
+        reason: 'Powers an independent Python ML processing service for anomaly detection and dataset drift analysis workflows.',
+      },
+      {
+        name: 'PostgreSQL, Flyway, Docker, Docker Compose & Render',
+        reason: 'Stores application metadata and pipeline records with versioned Flyway migrations, containerized local orchestration, and hosted frontend delivery on Render.',
+      },
+    ],
+    implementationDetails:
+      'Structured with a modular Spring Boot backend communicating over REST APIs with the React/Vite dashboard and an independent Python/FastAPI ML processing service, paired with Apache Kafka asynchronous pipeline events, Parquet-based snapshot storage, PostgreSQL + Flyway migrations, and Docker Compose local orchestration.',
+    mlModels: [
+      'Unsupervised Isolation Forest (Scikit-learn, NumPy) inside an independent Python FastAPI ML processing service for anomaly detection and distribution drift analysis (frontend deployed on Render; backend/ML runtime topology depends on deployment configuration).',
+    ],
+    architecture: {
+      summary:
+        'Modular observability pipeline connecting the React/Vite dashboard, Spring Boot REST core, Kafka event processing, Spark/Parquet storage, independent Python FastAPI ML service, and PostgreSQL.',
+      stages: [
+        {
+          id: 'client',
+          layer: 'Frontend Layer',
+          title: 'React + Vite Analytics Dashboard',
+          items: ['Dataset Upload & Rules UI', 'Quality & Drift Charts (Recharts)', 'Axios REST Client'],
+          tone: 'cyan',
+        },
+        {
+          id: 'api',
+          layer: 'Backend & Messaging',
+          title: 'Spring Boot + Apache Kafka',
+          items: ['Java 21 / Spring Data JPA', 'Quality Scoring Engine', 'Async Pipeline Event Processing'],
+          tone: 'violet',
+        },
+        {
+          id: 'ml',
+          layer: 'Processing & ML Services',
+          title: 'Spark / Parquet + FastAPI ML',
+          items: ['PySpark & Pandas Profiling', 'Parquet Snapshot Storage', 'Isolation Forest Anomaly & Drift'],
+          tone: 'emerald',
+        },
+        {
+          id: 'data',
+          layer: 'Storage & Infrastructure',
+          title: 'PostgreSQL + Docker / Render',
+          items: ['Flyway Schema Migrations', 'Pipeline & Metadata Records', 'Docker Compose & Render'],
+          tone: 'amber',
+        },
+      ],
+    },
+    technicalChallenges:
+      'Designing a unified ingestion workflow across CSV, JSON, and PostgreSQL formats; integrating Java Spring Boot with Python-based ML processing; managing asynchronous pipeline execution and Kafka event processing; implementing configurable data quality validation and scoring; configuring PostgreSQL and Flyway migrations; and resolving production CORS and frontend/backend communication issues.',
+    verifiedResults: null,
+    futureImprovements: null,
+    githubUrl: 'https://github.com/mahikaaaa12/DataPulse',
+    liveUrl: 'https://datapulse-frontend-w4cq.onrender.com',
+    featured: true,
+    isFlagship: false,
+    featuredTier: 'secondary',
+    homeOrder: 4,
+    completionStatus: 'Live',
+    statusVariant: 'live',
+    projectDate: '2026',
+    recencyRank: 3,
+  },
 ];
 
 export const featuredProjects = projects
@@ -891,38 +1028,16 @@ export const zanpakutoShowcaseProjects = [
     accentColor: '#38BDF8',
     glowColor: 'rgba(56, 189, 248, 0.34)',
   }),
-  {
+  buildShowcaseFromExisting('datapulse', {
     id: 'zanpakuto-04-datapulse',
     number: '04',
-    slug: null,
-    title: 'DataPulse',
-    tagline: 'Big Data Analytics and Machine Learning Platform',
-    description:
-      '[Placeholder: Add concise overview of DataPulse big data analytics and machine learning workflows.]',
-    problemStatement:
-      '[Placeholder: Add the core data volume, pipeline latency, or analytical problem DataPulse addresses.]',
-    features: [
-      '[Placeholder: Feature 1 — e.g. Distributed data ingestion]',
-      '[Placeholder: Feature 2 — e.g. Automated ML analytics]',
-      '[Placeholder: Feature 3 — e.g. Interactive telemetry views]',
-    ],
-    technologies: [
-      '[Placeholder: Core Language]',
-      '[Placeholder: ML / Data Framework]',
-      '[Placeholder: Pipeline / Storage]',
-    ],
-    screenshot: '/assets/images/datapulse-preview.jpg',
-    screenshotAlt:
-      'DataPulse intelligent data quality and pipeline observability landing page preview',
-    githubUrl: null,
-    liveUrl: null,
-    isPlaceholder: true,
+    tagline: 'Intelligent Data Quality & Pipeline Observability Platform',
     slot: 'centre-right',
     align: 'right',
     swordTheme: 'datapulse-amethyst',
     accentColor: '#C4B5FD',
     glowColor: 'rgba(167, 139, 250, 0.36)',
-  },
+  }),
   buildShowcaseFromExisting('agrovision-ai', {
     id: 'zanpakuto-05-agrovision',
     number: '05',

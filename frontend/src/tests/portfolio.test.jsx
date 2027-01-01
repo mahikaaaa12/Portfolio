@@ -49,7 +49,7 @@ describe('Project search and filters', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText((_, node) => node?.id === 'countNum' && node.textContent === '12')).toBeInTheDocument();
+    expect(screen.getByText((_, node) => node?.id === 'countNum' && node.textContent === '13')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'AI / ML' }));
     expect(screen.getByText((_, node) => node?.id === 'countNum' && node.textContent === '3')).toBeInTheDocument();
@@ -63,7 +63,7 @@ describe('Project search and filters', () => {
     expect(screen.getByText(/no projects match your filters/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /clear all filters/i }));
-    expect(screen.getByText((_, node) => node?.id === 'countNum' && node.textContent === '12')).toBeInTheDocument();
+    expect(screen.getByText((_, node) => node?.id === 'countNum' && node.textContent === '13')).toBeInTheDocument();
   });
 });
 
@@ -85,7 +85,7 @@ describe('Project detail routes', () => {
     );
   });
 
-  it('resolves /projects/erflow and renders fallback for unknown slugs', () => {
+  it('resolves /projects/erflow, /projects/datapulse, and renders fallback for unknown slugs', () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={['/projects/erflow']}>
         <Routes>
@@ -95,6 +95,25 @@ describe('Project detail routes', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: 'ERFlow' })).toBeInTheDocument();
     unmount();
+
+    const { unmount: unmountDataPulse } = render(
+      <MemoryRouter initialEntries={['/projects/datapulse']}>
+        <Routes>
+          <Route path="/projects/:slug" element={<ProjectDetails />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'DataPulse' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /system architecture diagram/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /view repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/mahikaaaa12/DataPulse'
+    );
+    expect(screen.getByRole('link', { name: /live demo/i })).toHaveAttribute(
+      'href',
+      'https://datapulse-frontend-w4cq.onrender.com'
+    );
+    unmountDataPulse();
 
     render(
       <MemoryRouter initialEntries={['/projects/unknown-slug']}>
@@ -606,15 +625,26 @@ describe('Smokescreen + Five Zanpakuto Sword Reveal Featured Projects', () => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       });
 
-      // 4. DataPulse (preview image updated; links remain unfabricated)
+      // 4. DataPulse (full project metadata, case study route, GitHub & Live Demo links)
       fireEvent.click(screen.getByRole('button', { name: /view more about datapulse/i }));
       const dataPulseDialog = screen.getByRole('dialog', { name: /datapulse details/i });
       expect(dataPulseDialog.querySelector('.zanpakuto-detail-media img')).toHaveAttribute(
         'src',
         '/assets/images/datapulse-preview.jpg'
       );
-      expect(screen.getByRole('button', { name: /github link pending/i })).toBeDisabled();
-      expect(screen.getByRole('button', { name: /live demo pending/i })).toBeDisabled();
+      expect(dataPulseDialog).not.toHaveTextContent(/\[Placeholder:/i);
+      expect(screen.getByRole('link', { name: /^github$/i })).toHaveAttribute(
+        'href',
+        'https://github.com/mahikaaaa12/DataPulse'
+      );
+      expect(screen.getByRole('link', { name: /live demo/i })).toHaveAttribute(
+        'href',
+        'https://datapulse-frontend-w4cq.onrender.com'
+      );
+      expect(screen.getByRole('link', { name: /full case study/i })).toHaveAttribute(
+        'href',
+        '/projects/datapulse'
+      );
       fireEvent.click(screen.getByRole('button', { name: /back to formation/i }));
       await waitFor(() => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
